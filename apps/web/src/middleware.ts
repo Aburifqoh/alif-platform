@@ -5,10 +5,8 @@ import type { NextRequest } from "next/server";
 // Routes that require authentication
 const PROTECTED_ROUTES = ["/portal", "/hostel/portal", "/admin", "/executive"];
 
-// Routes only for admins
-const ADMIN_ROUTES = ["/admin"];
-
-// Routes that require specific roles
+// Routes that additionally require one of the listed roles.
+// Longest prefix wins, so /portal/hostel is checked before /portal.
 const ROLE_ROUTES: Record<string, string[]> = {
   "/executive": ["executive", "admin", "super_admin"],
   "/admin": ["admin", "super_admin"],
@@ -16,37 +14,45 @@ const ROLE_ROUTES: Record<string, string[]> = {
   "/portal/teacher": ["teacher", "admin", "super_admin"],
 };
 
+function requiredRolesFor(pathname: string): string[] | null {
+  const match = Object.keys(ROLE_ROUTES)
+    .filter((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+    .sort((a, b) => b.length - a.length)[0];
+  return match ? ROLE_ROUTES[match] : null;
+}
+
 export async function middleware(request: NextRequest) {
   try {
     let response = NextResponse.next({ request });
 
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      return new NextResponse("Middleware Error: process.env.NEXT_PUBLIC_SUPABASE_URL is not defined. process.env keys: " + Object.keys(process.env).join(", "), { status: 500 });
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      // Misconfiguration is logged server-side only. Echoing environment
+      // details back to the client would disclose deployment internals.
+      console.error("[middleware] Supabase environment variables are not configured");
+      return new NextResponse("Service temporarily unavailable", { status: 503 });
     }
 
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return request.cookies.getAll();
-          },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = NextResponse.next({ request });
-            cookiesToSet.forEach(({ name, value, options }) =>
-              response.cookies.set(name, value, options)
-            );
-          },
+    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
         },
-      }
-    );
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+        },
+      },
+    });
 
     const { data: { user } } = await supabase.auth.getUser();
     const pathname = request.nextUrl.pathname;
 
-    // Check if route requires auth
     const requiresAuth = PROTECTED_ROUTES.some((route) => pathname.startsWith(route));
 
     if (requiresAuth && !user) {
@@ -55,14 +61,42 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    // If user is logged in and trying to access auth pages, redirect to portal
+    // Role gate. Only queried for paths that actually declare required roles,
+    // so ordinary portal traffic costs no extra round trip.
+    if (user) {
+      const required = requiredRolesFor(pathname);
+      if (required) {
+        const { data: roleRows } = await supabase
+          .from("user_roles")
+          .select("roles(name)")
+          .eq("user_id", user.id);
+
+        const roleNames = (roleRows ?? [])
+          .map((r) => {
+            const role = (r as { roles: { name: string } | { name: string }[] | null }).roles;
+            return Array.isArray(role) ? role.map((x) => x.name) : role?.name;
+          })
+          .flat()
+          .filter((n): n is string => Boolean(n));
+
+        if (!roleNames.some((r) => required.includes(r))) {
+          const deniedUrl = new URL("/portal", request.url);
+          deniedUrl.searchParams.set("denied", pathname);
+          return NextResponse.redirect(deniedUrl);
+        }
+      }
+    }
+
+    // If user is logged in and trying to access auth pages, send them onward
     if (user && (pathname === "/login" || pathname === "/register")) {
       return NextResponse.redirect(new URL("/portal", request.url));
     }
 
     return response;
-  } catch (err: any) {
-    return new NextResponse(`Middleware caught exception: ${err?.message || err}\nStack: ${err?.stack || "none"}`, { status: 500 });
+  } catch (err) {
+    // Never return the message or stack to the client.
+    console.error("[middleware] unhandled exception", err);
+    return new NextResponse("Something went wrong", { status: 500 });
   }
 }
 

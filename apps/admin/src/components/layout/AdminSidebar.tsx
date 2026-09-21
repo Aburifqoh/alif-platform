@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { Home, ShoppingBag, BedDouble, Settings, Image, Calendar, Users, LogOut, Heart, Bell, FileText } from 'lucide-react';
+import { Home, ShoppingBag, BedDouble, Settings, Image, Calendar, Users, LogOut, Heart, Bell, FileText, ScrollText } from 'lucide-react';
 
 export default function AdminSidebar() {
   const routes = [
-    { label: 'Dashboard', icon: Home, href: '/dashboard' },
+    { label: 'Dashboard', icon: Home, href: '/' },
     { label: 'Donations', icon: Heart, href: '/donations' },
     { label: 'Marketplace', icon: ShoppingBag, href: '/marketplace' },
     { label: 'Hostel', icon: BedDouble, href: '/hostel' },
@@ -15,7 +15,7 @@ export default function AdminSidebar() {
     { label: 'Articles Review', icon: FileText, href: '/articles' },
     { label: 'Notifications', icon: Bell, href: '/notifications' },
     { label: 'Users & Roles', icon: Users, href: '/users' },
-    { label: 'Settings', icon: Settings, href: '/settings' },
+    { label: 'Audit Log', icon: ScrollText, href: '/audit' },
   ];
 
   return (

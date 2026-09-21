@@ -18,7 +18,7 @@ export default async function HostelPage() {
     .from("hostel_settings")
     .select("*")
     .limit(1)
-    .single();
+    .maybeSingle();
 
   // Fetch notices (current active)
   const { data: notices } = await supabase
@@ -64,16 +64,21 @@ export default async function HostelPage() {
           Premium Islamic accommodation providing a conducive environment for learning, spiritual growth, and brotherhood/sisterhood.
         </p>
 
+        {/*
+          New applications go through the ALIF portal, which carries the
+          application into review, room allocation and payment. The Google
+          Form is kept only as an explicit fallback for when the portal is
+          not being used for a given intake — running both as equal options
+          splits applicants across two systems that never reconcile.
+        */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-          {newAppOpen && settings?.new_application_form_url ? (
-            <a
-              href={settings.new_application_form_url}
-              target="_blank"
-              rel="noopener noreferrer"
+          {newAppOpen ? (
+            <Link
+              href="/portal/hostel/apply"
               className="px-8 py-4 bg-brand-green hover:bg-brand-green-dark text-white rounded-2xl font-bold font-[Outfit] transition-all w-full sm:w-auto flex items-center justify-center gap-2 shadow-xl shadow-brand-green/20"
             >
-              Apply as New Applicant <ChevronRight className="w-5 h-5" />
-            </a>
+              Apply for Accommodation <ChevronRight className="w-5 h-5" />
+            </Link>
           ) : (
             <div className="px-8 py-4 bg-gray-200 dark:bg-gray-800 text-gray-500 rounded-2xl font-bold font-[Outfit] w-full sm:w-auto cursor-not-allowed">
               Applications Closed
@@ -91,6 +96,20 @@ export default async function HostelPage() {
             </a>
           ) : null}
         </div>
+
+        {newAppOpen && settings?.new_application_form_url ? (
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-5">
+            Prefer the external form?{" "}
+            <a
+              href={settings.new_application_form_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-green font-medium hover:underline"
+            >
+              Apply via the application form
+            </a>
+          </p>
+        ) : null}
       </section>
 
       {/* Notices */}

@@ -1,3 +1,4 @@
+import { webUrl } from "@/lib/urls";
 import { createClient } from "@alif/database/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export default async function AdminMarketplacePage() {
     : (roleData?.roles as any)?.name === "admin" || (roleData?.roles as any)?.name === "super_admin";
 
   if (!isAdmin) {
-    redirect("/portal"); // Kick non-admins out
+    redirect("/"); // Kick non-admins out
   }
 
   // Fetch Pending Listings
@@ -58,8 +59,7 @@ export default async function AdminMarketplacePage() {
       })
       .eq("id", id);
       
-    revalidatePath("/portal/admin/marketplace");
-    revalidatePath("/portal/marketplace");
+    revalidatePath("/marketplace");
   }
 
   async function rejectListing(formData: FormData) {
@@ -71,7 +71,7 @@ export default async function AdminMarketplacePage() {
       .update({ status: "rejected" })
       .eq("id", id);
       
-    revalidatePath("/portal/admin/marketplace");
+    revalidatePath("/marketplace");
   }
 
   return (
@@ -85,7 +85,7 @@ export default async function AdminMarketplacePage() {
           <p className="text-sm text-gray-500 mt-1">Review pending listings before they go live on the platform.</p>
         </div>
         <Link
-          href="/portal/marketplace"
+          href={webUrl("/portal/marketplace")}
           className="px-4 py-2 bg-brand-cream text-brand-charcoal text-sm font-medium rounded-xl hover:bg-gray-100 transition-colors"
         >
           View Live Marketplace

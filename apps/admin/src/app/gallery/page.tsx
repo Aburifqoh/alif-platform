@@ -9,7 +9,7 @@ export const metadata = {
 export default async function GalleryAdminPageWrapper() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?redirect=/portal/admin/gallery");
+  if (!user) redirect("/login?redirect=/gallery");
 
   const { data: roles } = await supabase
     .from("user_roles")
@@ -24,7 +24,7 @@ export default async function GalleryAdminPageWrapper() {
 
   // Consistent with the RLS, we only allow admin or super_admin
   const hasAccess = roleNames.some((r) => ["admin", "super_admin"].includes(r as string));
-  if (!hasAccess) redirect("/portal");
+  if (!hasAccess) redirect("/");
 
   return <GalleryClient />;
 }

@@ -9,7 +9,7 @@ export const metadata = {
 export default async function NoticesAdminPageWrapper() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?redirect=/portal/admin/hostel/notices");
+  if (!user) redirect("/login?redirect=/hostel/notices");
 
   const { data: roles } = await supabase
     .from("user_roles")
@@ -23,7 +23,7 @@ export default async function NoticesAdminPageWrapper() {
   }).flat();
 
   const hasAccess = roleNames.some((r) => ["admin", "super_admin", "hostel_manager"].includes(r as string));
-  if (!hasAccess) redirect("/portal");
+  if (!hasAccess) redirect("/");
 
   return <NoticesClient />;
 }

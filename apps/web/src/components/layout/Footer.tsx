@@ -121,6 +121,7 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-white/60 transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white/60 transition-colors">Terms of Use</Link>
+            <Link href="/refund-policy" className="hover:text-white/60 transition-colors">Payments &amp; Refunds</Link>
             <Link href="/sitemap.xml" className="hover:text-white/60 transition-colors">Sitemap</Link>
           </div>
         </div>

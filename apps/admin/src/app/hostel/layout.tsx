@@ -7,13 +7,13 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Overview",       href: "/portal/admin/hostel" },
-  { icon: ClipboardList,   label: "Applications",   href: "/portal/admin/hostel/applications" },
-  { icon: BedDouble,       label: "Rooms",           href: "/portal/admin/hostel/rooms" },
-  { icon: Users,           label: "Residents",       href: "/portal/admin/hostel/residents" },
-  { icon: CreditCard,      label: "Payments",        href: "/portal/admin/hostel/payments" },
-  { icon: Wrench,          label: "Maintenance",     href: "/portal/admin/hostel/maintenance" },
-  { icon: Settings,        label: "Settings",        href: "/portal/admin/hostel/settings" },
+  { icon: LayoutDashboard, label: "Overview",       href: "/hostel" },
+  { icon: ClipboardList,   label: "Applications",   href: "/hostel/applications" },
+  { icon: BedDouble,       label: "Rooms",           href: "/hostel/rooms" },
+  { icon: Users,           label: "Residents",       href: "/hostel/residents" },
+  { icon: CreditCard,      label: "Payments",        href: "/hostel/payments" },
+  { icon: Wrench,          label: "Maintenance",     href: "/hostel/maintenance" },
+  { icon: Settings,        label: "Settings",        href: "/hostel/settings" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -39,7 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
             {navItems.map((item) => {
               const active = pathname === item.href ||
-                (item.href !== "/portal/admin/hostel" && pathname.startsWith(item.href));
+                (item.href !== "/hostel" && pathname.startsWith(item.href));
               return (
                 <Link
                   key={item.href}
@@ -60,7 +60,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* Back to portal */}
           <div className="hidden lg:block mt-8 pt-5 border-t border-gray-100 dark:border-white/8">
             <Link
-              href="/portal"
+              href="/"
               className="flex items-center gap-2 text-xs text-gray-400 hover:text-brand-red dark:hover:text-brand-red-light transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" />

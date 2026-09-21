@@ -9,7 +9,7 @@ export const metadata = {
 export default async function ArticlesAdminPageWrapper() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?redirect=/portal/admin/articles");
+  if (!user) redirect("/login?redirect=/articles");
 
   const { data: roles } = await supabase
     .from("user_roles")
@@ -23,7 +23,7 @@ export default async function ArticlesAdminPageWrapper() {
   }).flat();
 
   const hasAccess = roleNames.some((r) => ["admin", "super_admin"].includes(r as string));
-  if (!hasAccess) redirect("/portal");
+  if (!hasAccess) redirect("/");
 
   return <ArticlesClient />;
 }

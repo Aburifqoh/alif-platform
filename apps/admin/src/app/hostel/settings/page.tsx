@@ -12,7 +12,7 @@ export const metadata = {
 export default async function HostelSettingsPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?redirect=/portal/admin/hostel/settings");
+  if (!user) redirect("/login?redirect=/hostel/settings");
 
   // Check role
   const { data: roles } = await supabase
@@ -27,7 +27,7 @@ export default async function HostelSettingsPage() {
   }).flat();
 
   const hasAccess = roleNames.some((r) => ["admin", "super_admin", "hostel_manager"].includes(r as string));
-  if (!hasAccess) redirect("/portal");
+  if (!hasAccess) redirect("/");
 
   // Fetch settings
   const { data: settings } = await supabase

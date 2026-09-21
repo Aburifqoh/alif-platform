@@ -9,7 +9,7 @@ export const metadata = {
 export default async function CampaignsAdminPageWrapper() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?redirect=/portal/admin/donations/campaigns");
+  if (!user) redirect("/login?redirect=/donations/campaigns");
 
   const { data: roles } = await supabase
     .from("user_roles")
@@ -23,7 +23,7 @@ export default async function CampaignsAdminPageWrapper() {
   }).flat();
 
   const hasAccess = roleNames.some((r) => ["admin", "super_admin"].includes(r as string));
-  if (!hasAccess) redirect("/portal");
+  if (!hasAccess) redirect("/");
 
   return <CampaignsClient />;
 }

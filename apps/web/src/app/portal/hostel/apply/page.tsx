@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@alif/database/client";
 import {
@@ -9,7 +9,8 @@ import {
 
 const STEPS = ["Personal Details", "Room Preference", "Documents", "Review & Submit"];
 
-const CURRENT_SESSION = "2025/2026";
+/** Only used until hostel_settings loads, or if no settings row exists. */
+const FALLBACK_SESSION = "2026/2027";
 
 export default function ApplyPage() {
   const router = useRouter();
@@ -18,6 +19,35 @@ export default function ApplyPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  // The fee and session are managed from Admin -> Hostel Settings. They must
+  // never be hardcoded here: /hostel reads the same row, and a second copy
+  // drifts out of sync the moment management changes one of them.
+  const [settings, setSettings] = useState<{ session_name: string | null; hostel_fee: number | null } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from("hostel_settings")
+        .select("session_name, hostel_fee")
+        .limit(1)
+        .maybeSingle();
+      if (!cancelled && data) setSettings(data);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const currentSession = settings?.session_name ?? FALLBACK_SESSION;
+  const sessionFee =
+    settings?.hostel_fee != null
+      ? new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: "NGN",
+          maximumFractionDigits: 0,
+        }).format(Number(settings.hostel_fee))
+      : null;
 
   const [form, setForm] = useState({
     // Step 1: Personal
@@ -32,7 +62,7 @@ export default function ApplyPage() {
     // Step 3: Documents
     documents: [] as { name: string; url: string; type: string }[],
     // Meta
-    session: CURRENT_SESSION,
+    session: FALLBACK_SESSION,
   });
 
   const [uploadingDoc, setUploadingDoc] = useState(false);
@@ -80,6 +110,8 @@ export default function ApplyPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          // Always the session from hostel_settings, not the stale fallback.
+          session: currentSession,
           applicant_id: user.id,
         }),
       });
@@ -104,7 +136,7 @@ export default function ApplyPage() {
             Application Submitted!
           </h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6">
-            Your hostel application for <strong>{CURRENT_SESSION}</strong> has been received. A confirmation email has been sent to you. Our team will review and respond within 3–5 working days.
+            Your hostel application for <strong>{currentSession}</strong> has been received. A confirmation email has been sent to you. Our team will review and respond within 3–5 working days.
           </p>
           <button
             onClick={() => router.push("/portal/hostel/application")}
@@ -125,7 +157,7 @@ export default function ApplyPage() {
           Apply for Accommodation
         </h1>
         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-          Session {CURRENT_SESSION} · Complete all steps to submit your application
+          Session {currentSession} · Complete all steps to submit your application
         </p>
       </div>
 
@@ -292,11 +324,18 @@ export default function ApplyPage() {
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Room Type <span className="text-red-500">*</span>
               </label>
+              {sessionFee && (
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                  Accommodation fee for {currentSession}:{" "}
+                  <strong className="text-gray-900 dark:text-white">{sessionFee}</strong>. Room type
+                  is a preference — the fee payable is confirmed by management after approval.
+                </p>
+              )}
               <div className="space-y-3">
                 {[
-                  { value: "shared", label: "Shared Room",  desc: "2–4 residents per room", fee: "₦45,000/session" },
-                  { value: "single", label: "Single Room",  desc: "Private room for one person", fee: "₦80,000/session" },
-                  { value: "suite",  label: "Suite",        desc: "En-suite room with private bathroom", fee: "₦120,000/session" },
+                  { value: "shared", label: "Shared Room",  desc: "2–4 residents per room" },
+                  { value: "single", label: "Single Room",  desc: "Private room for one person" },
+                  { value: "suite",  label: "Suite",        desc: "En-suite room with private bathroom" },
                 ].map((opt) => (
                   <button
                     key={opt.value}
@@ -312,7 +351,9 @@ export default function ApplyPage() {
                       <div className={`text-sm font-semibold ${form.room_type === opt.value ? "text-brand-red dark:text-brand-red-light" : "text-gray-900 dark:text-white"}`}>{opt.label}</div>
                       <div className="text-xs text-gray-400 mt-0.5">{opt.desc}</div>
                     </div>
-                    <span className={`text-sm font-bold ${form.room_type === opt.value ? "text-brand-red dark:text-brand-red-light" : "text-gray-500"}`}>{opt.fee}</span>
+                    {form.room_type === opt.value && (
+                      <CheckCircle2 className="w-5 h-5 text-brand-red dark:text-brand-red-light flex-shrink-0" />
+                    )}
                   </button>
                 ))}
               </div>
@@ -393,7 +434,7 @@ export default function ApplyPage() {
             </div>
 
             {[
-              { label: "Session",        value: form.session },
+              { label: "Session",        value: currentSession },
               { label: "Purpose",        value: form.purpose.charAt(0).toUpperCase() + form.purpose.slice(1) },
               { label: "Hostel",         value: {
                   "al-abraar":       "Al-Abraar Hostel (Male)",
