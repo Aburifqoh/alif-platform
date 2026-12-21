@@ -105,7 +105,7 @@ export default function SellerProfilePage() {
   return (
     <div className="p-4 lg:p-8 max-w-3xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Seller Profile</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-heading">Seller Profile</h1>
         <p className="text-sm text-gray-500 mt-1">Manage your ALIF marketplace storefront details.</p>
       </div>
 
@@ -133,7 +133,7 @@ export default function SellerProfilePage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/8 rounded-2xl p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-2xl p-6 shadow-sm">
         
         {error && (
           <div className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm p-3 rounded-lg mb-6">
@@ -230,7 +230,7 @@ export default function SellerProfilePage() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-white/8">
+        <div className="mt-8 pt-6 border-t border-[#D5E8F4]">
           <button
             type="submit"
             disabled={saving}

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@alif/database/client";
 import {
@@ -52,9 +53,21 @@ export default function ApplyPage() {
   const [form, setForm] = useState({
     // Step 1: Personal
     purpose: "student" as "student" | "worker" | "other",
+    matric_number: "",
+    department: "",
+    level: "",
+    permanent_address: "",
+    current_address: "",
+    phone: "",
+    marital_status: "single",
+    medical_notes: "",
+    tenant_status: "prospective" as "prospective" | "incumbent",
+    previous_room_number: "",
+    applicant_message: "",
     next_of_kin_name: "",
     next_of_kin_phone: "",
     next_of_kin_rel: "",
+    accepted_rules: false,
     // Step 2: Room
     room_type: "shared" as "single" | "shared" | "suite",
     hostel_gender: "male" as "male" | "female" | "mixed",
@@ -98,7 +111,33 @@ export default function ApplyPage() {
   const removeDoc = (type: string) =>
     update("documents", form.documents.filter((d) => d.type !== type));
 
+  const stepError = () => {
+    if (step === 0) {
+      if (!form.permanent_address || !form.phone || !form.medical_notes) {
+        return "Complete permanent address, phone, and medical information.";
+      }
+      if (form.purpose === "student" && (!form.matric_number || !form.department || !form.level)) {
+        return "Students must enter matric or JAMB number, department and level.";
+      }
+      if (form.tenant_status === "incumbent" && !form.previous_room_number) {
+        return "Incumbent tenants must enter the previous room number.";
+      }
+      if (!form.next_of_kin_name || !form.next_of_kin_phone || !form.next_of_kin_rel) {
+        return "Complete next-of-kin details.";
+      }
+    }
+    if (step === 1 && !form.hostel_slug) return "Select a hostel.";
+    if (step === 2 && form.documents.length < 2) return "Upload a passport photograph and a valid ID.";
+    if (step === 3 && !form.accepted_rules) return "Read and accept the Resident Handbook before submitting.";
+    return null;
+  };
+
   const handleSubmit = async () => {
+    const missing = stepError();
+    if (missing) {
+      setError(missing);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -132,15 +171,15 @@ export default function ApplyPage() {
           <div className="w-20 h-20 rounded-full bg-brand-red-subtle dark:bg-brand-red-dark/30 flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-brand-red dark:text-brand-red-light" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit] mb-2">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white font-heading mb-2">
             Application Submitted!
           </h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6">
-            Your hostel application for <strong>{currentSession}</strong> has been received. A confirmation email has been sent to you. Our team will review and respond within 3–5 working days.
+            Your hostel application for <strong>{currentSession}</strong> has been received. Interview and screening come next. Do not pay unless management approves you and gives official payment instructions.
           </p>
           <button
             onClick={() => router.push("/portal/hostel/application")}
-            className="w-full py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl font-[Outfit]"
+            className="w-full py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl font-heading"
           >
             Track Application
           </button>
@@ -153,7 +192,7 @@ export default function ApplyPage() {
     <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-heading">
           Apply for Accommodation
         </h1>
         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
@@ -184,7 +223,7 @@ export default function ApplyPage() {
       </div>
 
       {/* Step content */}
-      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-6 sm:p-8 max-w-2xl">
+      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-6 sm:p-8 max-w-2xl">
         {/* Step 1: Personal */}
         {step === 0 && (
           <div className="space-y-5">
@@ -193,10 +232,18 @@ export default function ApplyPage() {
                 <User className="w-4 h-4 text-brand-red dark:text-brand-red-light" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Personal Details</h2>
+                <h2 className="font-bold text-gray-900 dark:text-white font-heading">Personal Details</h2>
                 <p className="text-xs text-gray-400">Tell us about yourself and your next of kin</p>
               </div>
             </div>
+
+            <p className="text-xs text-gray-500">
+              Admission is for KWASU students and approved employed adults. Read the{" "}
+              <Link href="/hostel/rules" className="text-brand-red font-medium hover:underline" target="_blank">
+                Resident Handbook
+              </Link>{" "}
+              before you continue.
+            </p>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
@@ -220,7 +267,52 @@ export default function ApplyPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-gray-100 dark:border-white/8">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Matric / JAMB number" required={form.purpose === "student"} value={form.matric_number} onChange={(v) => update("matric_number", v)} />
+              <Field label="Department / course" required={form.purpose === "student"} value={form.department} onChange={(v) => update("department", v)} />
+              <Field label="Level" required={form.purpose === "student"} value={form.level} onChange={(v) => update("level", v)} placeholder="e.g. 200 level" />
+              <Field label="Phone / WhatsApp" required value={form.phone} onChange={(v) => update("phone", v)} />
+            </div>
+            <Field label="Permanent home address" required value={form.permanent_address} onChange={(v) => update("permanent_address", v)} />
+            <Field label="Current residential address, if different" value={form.current_address} onChange={(v) => update("current_address", v)} />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Marital status <span className="text-red-500">*</span></label>
+                <select
+                  value={form.marital_status}
+                  onChange={(e) => update("marital_status", e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm"
+                >
+                  <option value="single">Single</option>
+                  <option value="married">Married</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Tenant status <span className="text-red-500">*</span></label>
+                <select
+                  value={form.tenant_status}
+                  onChange={(e) => update("tenant_status", e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm"
+                >
+                  <option value="prospective">Prospective tenant (new)</option>
+                  <option value="incumbent">Incumbent tenant</option>
+                </select>
+              </div>
+            </div>
+            {form.tenant_status === "incumbent" && (
+              <Field label="Previous room number" required value={form.previous_room_number} onChange={(v) => update("previous_room_number", v)} />
+            )}
+            <Field
+              label="Chronic medical condition or allergies"
+              required
+              value={form.medical_notes}
+              onChange={(v) => update("medical_notes", v)}
+              placeholder="Write None if you have none. Used only for emergency preparedness."
+            />
+            <Field label="Message or request" value={form.applicant_message} onChange={(v) => update("applicant_message", v)} />
+
+            <div className="pt-2 border-t border-[#D5E8F4]">
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Next of Kin / Emergency Contact</p>
               <div className="space-y-4">
                 {[
@@ -253,7 +345,7 @@ export default function ApplyPage() {
                 <Home className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Room Preference</h2>
+                <h2 className="font-bold text-gray-900 dark:text-white font-heading">Room Preference</h2>
                 <p className="text-xs text-gray-400">Choose your preferred hostel and room type</p>
               </div>
             </div>
@@ -268,7 +360,7 @@ export default function ApplyPage() {
                     value:  "al-abraar",
                     gender: "male",
                     label:  "Al-Abraar Hostel",
-                    desc:   "Male only · 10 shared rooms · ALIF Campus",
+                    desc:   "Male only · shared rooms",
                     badge:  "Male",
                     badgeColor: "text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-950/30",
                   },
@@ -276,7 +368,7 @@ export default function ApplyPage() {
                     value:  "sky-villa-male",
                     gender: "male",
                     label:  "Sky Villa — Male Block",
-                    desc:   "Male only · 16 shared rooms · Sky Villa Campus",
+                    desc:   "Male only · shared rooms",
                     badge:  "Male",
                     badgeColor: "text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-950/30",
                   },
@@ -284,7 +376,7 @@ export default function ApplyPage() {
                     value:  "sky-villa-female",
                     gender: "female",
                     label:  "Sky Villa — Female Block",
-                    desc:   "Female only · 22 shared rooms · Sky Villa Campus",
+                    desc:   "Female only · shared rooms",
                     badge:  "Female",
                     badgeColor: "text-rose-600 bg-rose-50 dark:text-rose-400 dark:bg-rose-950/30",
                   },
@@ -292,7 +384,7 @@ export default function ApplyPage() {
                     value:  "sky-villa-married",
                     gender: "mixed",
                     label:  "Sky Villa — Married Quarters",
-                    desc:   "Married students only · 2 suite rooms · Sky Villa Campus",
+                    desc:   "Married residents only · variation requires management approval",
                     badge:  "Married",
                     badgeColor: "text-purple-600 bg-purple-50 dark:text-purple-400 dark:bg-purple-950/30",
                   },
@@ -333,9 +425,9 @@ export default function ApplyPage() {
               )}
               <div className="space-y-3">
                 {[
-                  { value: "shared", label: "Shared Room",  desc: "2–4 residents per room" },
-                  { value: "single", label: "Single Room",  desc: "Private room for one person" },
-                  { value: "suite",  label: "Suite",        desc: "En-suite room with private bathroom" },
+                  { value: "shared", label: "Shared Room",  desc: "Standard occupancy: 2 to 4 residents" },
+                  { value: "single", label: "Single Room",  desc: "Only if management approves a variation" },
+                  { value: "suite",  label: "Suite",        desc: "Only if management approves a variation" },
                 ].map((opt) => (
                   <button
                     key={opt.value}
@@ -369,7 +461,7 @@ export default function ApplyPage() {
                 <Upload className="w-4 h-4 text-purple-600 dark:text-purple-400" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Upload Documents</h2>
+                <h2 className="font-bold text-gray-900 dark:text-white font-heading">Upload Documents</h2>
                 <p className="text-xs text-gray-400">Required: passport photo and a valid ID</p>
               </div>
             </div>
@@ -428,7 +520,7 @@ export default function ApplyPage() {
                 <FileText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Review & Submit</h2>
+                <h2 className="font-bold text-gray-900 dark:text-white font-heading">Review & Submit</h2>
                 <p className="text-xs text-gray-400">Confirm your details before submitting</p>
               </div>
             </div>
@@ -454,9 +546,23 @@ export default function ApplyPage() {
               </div>
             ))}
 
-            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 text-sm text-amber-800 dark:text-amber-300">
-              By submitting, you agree that the information provided is accurate. Payment will only be required after your application is approved by the hostel manager.
-            </div>
+            <label className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-100 text-sm text-amber-900">
+              <input
+                type="checkbox"
+                checked={form.accepted_rules}
+                onChange={(e) => update("accepted_rules", e.target.checked)}
+                className="mt-1"
+              />
+              <span>
+                I have read the{" "}
+                <Link href="/hostel/rules" target="_blank" className="font-semibold underline">
+                  Resident Handbook
+                </Link>
+                , including fees and refunds. I agree to abide by the rules. I understand that
+                submitting this form does not guarantee accommodation, and that I must not pay
+                unless management approves me and gives official payment instructions.
+              </span>
+            </label>
           </div>
         )}
 
@@ -481,8 +587,16 @@ export default function ApplyPage() {
           {step < STEPS.length - 1 ? (
             <button
               type="button"
-              onClick={() => setStep((s) => s + 1)}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold hover:shadow-lg hover:-translate-y-0.5 transition-all font-[Outfit]"
+              onClick={() => {
+                const missing = stepError();
+                if (missing) {
+                  setError(missing);
+                  return;
+                }
+                setError(null);
+                setStep((s) => s + 1);
+              }}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold hover:shadow-lg hover:-translate-y-0.5 transition-all font-heading"
             >
               Next <ChevronRight className="w-4 h-4" />
             </button>
@@ -491,7 +605,7 @@ export default function ApplyPage() {
               type="button"
               onClick={handleSubmit}
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 transition-all font-[Outfit]"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 transition-all font-heading"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -502,6 +616,35 @@ export default function ApplyPage() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  required,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  required?: boolean;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+        {label} {required && <span className="text-red-500">*</span>}
+      </label>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red"
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Home, ShoppingBag, BedDouble, Settings, Image, Calendar, Users, LogOut, Heart, Bell, FileText, ScrollText } from 'lucide-react';
+import { Home, ShoppingBag, BedDouble, Settings, Image, Calendar, Users, Heart, Bell, FileText, ScrollText } from 'lucide-react';
+import SignOutButton from './SignOutButton';
 
 export default function AdminSidebar() {
   const routes = [
@@ -36,10 +37,7 @@ export default function AdminSidebar() {
         ))}
       </nav>
       <div className="p-4">
-        <button className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-slate-800">
-          <LogOut className="h-5 w-5" />
-          Sign Out
-        </button>
+        <SignOutButton />
       </div>
     </div>
   );

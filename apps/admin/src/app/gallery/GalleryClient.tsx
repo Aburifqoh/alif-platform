@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, useTransition, useEffect, useRef } from "react";
-import { PlaySquare, Upload, Image as ImageIcon, Video, Search, Loader2, Trash2 } from "lucide-react";
-import { importYouTubePlaylist, uploadMediaAction } from "../actions/gallery";
+import { PlaySquare, Upload, Image as ImageIcon, Video, Loader2, Trash2, RefreshCw } from "lucide-react";
+import { importYouTubePlaylist, importAllChannelPlaylists, uploadMediaAction } from "../actions/gallery";
 import { createClient } from "@alif/database/client";
 
 export default function GalleryClient() {
   const supabase = createClient();
   const [playlistUrl, setPlaylistUrl] = useState("");
   const [isPending, startTransition] = useTransition();
+  const [isSyncingChannel, startChannelSync] = useTransition();
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -43,11 +44,26 @@ export default function GalleryClient() {
       
       if (result.success) {
         setPlaylistUrl("");
-        alert(`Successfully imported ${result.count} videos!`);
+        alert(result.message || `Successfully imported ${result.count} videos!`);
         fetchMedia();
       } else {
         alert(`Error: ${result.error}`);
       }
+    });
+  };
+
+  const handleSyncAllPlaylists = () => {
+    if (
+      !confirm(
+        "Import every playlist from AL IBAANA TV into the gallery?\n\nEach playlist becomes its own gallery category. Large playlists (1000+) may take several minutes.",
+      )
+    ) {
+      return;
+    }
+    startChannelSync(async () => {
+      const result = await importAllChannelPlaylists();
+      alert(result.message || result.error || "Done");
+      fetchMedia();
     });
   };
 
@@ -98,7 +114,7 @@ export default function GalleryClient() {
             ref={fileInputRef} 
             onChange={handleFileChange} 
             className="hidden" 
-            accept="image/*,video/*"
+            accept="image/*"
           />
           <button 
             onClick={() => fileInputRef.current?.click()}
@@ -120,14 +136,16 @@ export default function GalleryClient() {
             </div>
             <div>
               <h2 className="font-semibold text-gray-900">Import YouTube Playlist</h2>
-              <p className="text-sm text-gray-500">Automatically sync videos from a YouTube playlist URL</p>
+              <p className="text-sm text-gray-500">
+                Same flow as Al-Waheed Mosque — paste a playlist URL and every video under it is imported (paginated).
+              </p>
             </div>
           </div>
-          <form onSubmit={handleImportPlaylist} className="flex gap-3">
+          <form onSubmit={handleImportPlaylist} className="flex flex-col sm:flex-row gap-3">
             <input 
               type="url" 
               placeholder="https://youtube.com/playlist?list=..." 
-              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 min-h-11"
               value={playlistUrl}
               onChange={(e) => setPlaylistUrl(e.target.value)}
               required
@@ -135,12 +153,28 @@ export default function GalleryClient() {
             <button 
               type="submit" 
               disabled={isPending}
-              className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50 flex items-center gap-2"
+              className="rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50 flex items-center justify-center gap-2 min-h-11 touch-manipulation"
             >
               {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isPending ? "Importing..." : "Import"}
+              {isPending ? "Importing..." : "Import playlist"}
             </button>
           </form>
+          <div className="mt-4 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={handleSyncAllPlaylists}
+              disabled={isSyncingChannel || isPending}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C4471C] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#8E2E10] disabled:opacity-50 min-h-11 touch-manipulation"
+            >
+              {isSyncingChannel ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+              {isSyncingChannel ? "Syncing all playlists…" : "Sync all AL IBAANA TV playlists"}
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+            Uses the shared ALIF / Al-Waheed YouTube Data API key (channel <strong>AL IBAANA TV</strong>).
+            Sync imports every playlist and sets the gallery category to the playlist name.
+            Public and <strong>Unlisted</strong> videos embed here; Unlisted links still work on youtube.com if shared.
+          </p>
         </div>
 
         {/* Quick Stats */}

@@ -76,7 +76,7 @@ export default async function HostelDashboardPage() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       {/* Welcome banner */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#0a3d26] via-[#0f5132] to-[#1e2a35] p-6 sm:p-8 relative overflow-hidden">
+      <div className="rounded-2xl bg-[#C4471C] p-6 sm:p-8 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <svg width="100%" height="100%">
             <defs>
@@ -89,7 +89,7 @@ export default async function HostelDashboardPage() {
         </div>
         <div className="relative">
           <p className="text-white/50 text-xs mb-1 font-[Amiri]">بسم الله الرحمن الرحيم</p>
-          <h1 className="text-2xl font-bold text-white font-[Outfit]">
+          <h1 className="text-2xl font-bold text-white font-heading">
             السلام عليكم، {displayName}
           </h1>
           <p className="text-white/60 text-sm mt-1">
@@ -98,7 +98,7 @@ export default async function HostelDashboardPage() {
           {!isResident && !application && (
             <Link
               href="/portal/hostel/apply"
-              className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#d4a017] text-white text-sm font-semibold rounded-full hover:bg-[#b8860b] transition-colors font-[Outfit]"
+              className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#C4471C] text-sm font-semibold rounded-full hover:bg-[#F3F8FC] transition-colors font-heading"
             >
               Apply for Accommodation <ChevronRight className="w-4 h-4" />
             </Link>
@@ -111,7 +111,7 @@ export default async function HostelDashboardPage() {
         const s = statusConfig[application.status as keyof typeof statusConfig];
         const StatusIcon = s?.icon ?? Clock;
         return (
-          <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 flex items-center gap-4">
+          <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 flex items-center gap-4">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${s?.color}`}>
               <StatusIcon className="w-5 h-5" />
             </div>
@@ -131,7 +131,7 @@ export default async function HostelDashboardPage() {
 
       {/* Room card (if allocated) */}
       {isResident && allocation?.room && (
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 overflow-hidden">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] overflow-hidden">
           <div className="p-5 sm:p-6">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -139,7 +139,7 @@ export default async function HostelDashboardPage() {
                   <BedDouble className="w-5 h-5 text-brand-red dark:text-brand-red-light" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">
+                  <h2 className="font-bold text-gray-900 dark:text-white font-heading">
                     {(allocation.room as any).hostel?.name}
                   </h2>
                   <p className="text-sm text-gray-500">
@@ -169,34 +169,34 @@ export default async function HostelDashboardPage() {
 
       {/* Stats row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 flex items-center gap-4">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 flex items-center gap-4">
           <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
             <CreditCard className="w-5 h-5 text-amber-600 dark:text-amber-400" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-900 dark:text-white font-[Outfit]">
+            <div className="text-xl font-bold text-gray-900 dark:text-white font-heading">
               ₦{totalDue.toLocaleString()}
             </div>
             <div className="text-xs text-gray-400">Amount Due</div>
           </div>
         </div>
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 flex items-center gap-4">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 flex items-center gap-4">
           <div className="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center">
             <Wrench className="w-5 h-5 text-red-600 dark:text-red-400" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-900 dark:text-white font-[Outfit]">
+            <div className="text-xl font-bold text-gray-900 dark:text-white font-heading">
               {openMaintenance?.length ?? 0}
             </div>
             <div className="text-xs text-gray-400">Open Requests</div>
           </div>
         </div>
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 flex items-center gap-4">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 flex items-center gap-4">
           <div className="w-11 h-11 rounded-xl bg-brand-red-subtle dark:bg-brand-red-dark/30 flex items-center justify-center">
             <Shield className="w-5 h-5 text-brand-red dark:text-brand-red-light" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-900 dark:text-white font-[Outfit]">
+            <div className="text-xl font-bold text-gray-900 dark:text-white font-heading">
               {isResident ? "Active" : "None"}
             </div>
             <div className="text-xs text-gray-400">Accommodation</div>
@@ -206,9 +206,9 @@ export default async function HostelDashboardPage() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Unpaid fees */}
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 sm:p-6">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Pending Payments</h2>
+            <h2 className="font-bold text-gray-900 dark:text-white font-heading">Pending Payments</h2>
             <Link href="/portal/hostel/payments" className="text-sm text-brand-red dark:text-brand-red-light flex items-center gap-1">
               View all <ChevronRight className="w-3.5 h-3.5" />
             </Link>
@@ -243,9 +243,9 @@ export default async function HostelDashboardPage() {
         </div>
 
         {/* Maintenance requests */}
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 sm:p-6">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Maintenance</h2>
+            <h2 className="font-bold text-gray-900 dark:text-white font-heading">Maintenance</h2>
             <Link href="/portal/hostel/maintenance" className="text-sm text-brand-red dark:text-brand-red-light flex items-center gap-1">
               View all <ChevronRight className="w-3.5 h-3.5" />
             </Link>
@@ -295,7 +295,7 @@ export default async function HostelDashboardPage() {
           <Link
             key={action.label}
             href={action.href}
-            className="group flex flex-col items-center gap-3 p-5 bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 hover:shadow-lg hover:-translate-y-1 transition-all"
+            className="group flex flex-col items-center gap-3 p-5 bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] hover:shadow-lg hover:-translate-y-1 transition-all"
           >
             <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
               <action.icon className="w-5 h-5 text-white" />

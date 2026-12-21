@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@alif/database/client";
 import { Eye, EyeOff, Mail, Lock, User, Phone, LogIn, ChevronRight, Check } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -71,18 +72,18 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] flex items-center justify-center px-4">
-        <div className="w-full max-w-md bg-white dark:bg-[#161b22] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-xl text-center space-y-6">
+      <div className="bg-[#F3F8FC] px-4 py-12 sm:py-16">
+        <div className="w-full max-w-md mx-auto bg-white dark:bg-[#161b22] rounded-3xl border border-[#D5E8F4] p-8 shadow-xl text-center space-y-6">
           <div className="w-16 h-16 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold font-[Outfit] text-gray-900 dark:text-white">Registration Successful!</h1>
+          <h1 className="text-2xl font-bold font-heading text-gray-900 dark:text-white">Registration Successful!</h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">
             Please check your email inbox to verify your account before logging in.
           </p>
           <Link
             href="/login"
-            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl hover:shadow-lg transition-all font-[Outfit] text-sm"
+            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl hover:shadow-lg transition-all font-heading text-sm"
           >
             Go to Sign In <ChevronRight className="w-4 h-4" />
           </Link>
@@ -92,25 +93,19 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md">
+    <div className="bg-[#F3F8FC] px-4 py-12 sm:py-16">
+      <div className="w-full max-w-md mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-red-dark flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-xl font-[Outfit]">ا</span>
-            </div>
-            <div className="text-left">
-              <div className="text-base font-bold text-brand-red dark:text-brand-red-light font-[Outfit]">Al-Ibaanah</div>
-              <div className="text-[10px] text-gray-500 tracking-widest uppercase">Islamic Foundation</div>
-            </div>
-          </Link>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Join ALIF Community</h1>
-          <p className="mt-1 text-gray-500 dark:text-gray-400 text-sm">Create an account to access the portal and hostel services</p>
+          <div className="flex justify-center mb-6">
+            <BrandLogo />
+          </div>
+          <h1 className="text-3xl font-heading font-bold text-[#C4471C]">Join ALIF</h1>
+          <p className="mt-1 text-[#333333] text-sm">Create an account for the member portal and hostel services</p>
         </div>
 
         {/* Card */}
-        <div className="bg-white dark:bg-[#161b22] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-xl space-y-6">
+        <div className="bg-white dark:bg-[#161b22] rounded-3xl border border-[#D5E8F4] p-8 shadow-xl space-y-6">
           {error && (
             <div className="p-4 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
               {error}
@@ -210,7 +205,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3.5 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all font-[Outfit] disabled:opacity-50 disabled:pointer-events-none"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3.5 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all font-heading disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? "Creating Account..." : "Create Account"} <LogIn className="w-4 h-4" />
             </button>

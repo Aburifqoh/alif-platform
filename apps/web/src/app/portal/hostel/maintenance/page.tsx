@@ -87,12 +87,12 @@ export default function MaintenancePage() {
     <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Maintenance</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-heading">Maintenance</h1>
           <p className="text-gray-400 text-sm mt-1">Report issues with your room or hostel facilities</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all font-[Outfit]"
+          className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all font-heading"
         >
           <Plus className="w-4 h-4" /> Report Issue
         </button>
@@ -109,13 +109,13 @@ export default function MaintenancePage() {
       {/* Form modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/8">
+          <div className="w-full max-w-lg bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#D5E8F4]">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
                   <Wrench className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
-                <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">New Maintenance Request</h2>
+                <h2 className="font-bold text-gray-900 dark:text-white font-heading">New Maintenance Request</h2>
               </div>
               <button onClick={() => setShowForm(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                 <X className="w-5 h-5" />
@@ -184,7 +184,7 @@ export default function MaintenancePage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl disabled:opacity-60 hover:shadow-lg transition-all font-[Outfit]"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-sm font-semibold rounded-xl disabled:opacity-60 hover:shadow-lg transition-all font-heading"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Wrench className="w-4 h-4" /> Submit</>}
                 </button>
@@ -200,7 +200,7 @@ export default function MaintenancePage() {
           <Loader2 className="w-6 h-6 text-gray-300 animate-spin" />
         </div>
       ) : requests.length === 0 ? (
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-10 text-center">
+        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-10 text-center">
           <Wrench className="w-10 h-10 mx-auto mb-3 text-gray-200 dark:text-gray-700" />
           <p className="text-gray-400 text-sm">No maintenance requests yet.</p>
         </div>
@@ -211,7 +211,7 @@ export default function MaintenancePage() {
             const p = priorityConfig[req.priority] ?? priorityConfig.normal;
             const StatusIcon = s.icon;
             return (
-              <div key={req.id} className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5">
+              <div key={req.id} className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5">
                 <div className="flex items-start gap-3">
                   <div className={`mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${p.color}`}>
                     <Wrench className="w-4 h-4" />

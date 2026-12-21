@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const city = "Abuja";
+    const city = "Ilorin";
     const country = "Nigeria";
     const method = 3; // Muslim World League — standard for West Africa/Nigeria
 

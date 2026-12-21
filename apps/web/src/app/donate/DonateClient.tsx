@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Building2, CreditCard, Copy, CheckCircle2, ChevronRight, Mic, Camera, Speaker, MonitorSmartphone, HelpCircle, Heart, HandCoins } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
+import { FLYER } from "@/lib/flyer";
 
 const ICONS: Record<string, React.ElementType> = {
   Mic, Camera, Speaker, MonitorSmartphone, Building2, Heart, HandCoins
@@ -19,20 +21,12 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0d1117]">
-      {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-[#0a3d26] via-[#0f5132] to-[#1e2a35] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <span className="text-[#d4a017] text-sm font-semibold uppercase tracking-widest">Support the Mission of Light</span>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-bold font-[Outfit] leading-tight">
-            Donate to ALIF
-          </h1>
-          <p className="mt-4 text-white/80 text-lg max-w-2xl mx-auto leading-relaxed">
-            “Whoever guides someone to goodness will have a reward like the one who did it.” — Ṣaḥīḥ Muslim.
-            Your contribution goes towards Da'wah, medical outreaches, and welfare support.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#F3F8FC]">
+      <PageHero
+        eyebrow="Support ALIF"
+        title="Donate"
+        description={`${FLYER.join} Bank transfers are recorded by the office. This page does not show a running total.`}
+      />
 
       {/* Main Content */}
       <section className="py-16">
@@ -41,12 +35,12 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
           {/* Left Column: Bank & Online Payment */}
           <div className="lg:col-span-3 space-y-8">
             
-            <div className="bg-[#faf6ef] dark:bg-[#161b22] rounded-3xl p-8 md:p-10 border border-gray-100 dark:border-white/5">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit] mb-6 flex items-center gap-3">
+            <div className="bg-[#F3F8FC] dark:bg-[#161b22] rounded-3xl p-8 md:p-10 border border-[#D5E8F4]">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white font-heading mb-6 flex items-center gap-3">
                 <Building2 className="text-brand-red w-6 h-6" /> Direct Bank Transfer
               </h2>
               
-              <div className="bg-white dark:bg-[#0d1117] rounded-2xl p-6 border border-gray-100 dark:border-white/10 relative overflow-hidden">
+              <div className="bg-white dark:bg-[#0d1117] rounded-2xl p-6 border border-[#D5E8F4] relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-red/5 dark:bg-brand-red-dark/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
                 
                 <div className="space-y-5 relative z-10">
@@ -63,7 +57,7 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
                   <div>
                     <label className="text-sm text-gray-500 dark:text-gray-400 block mb-1">Account Number</label>
                     <div className="flex items-center gap-4">
-                      <div className="text-3xl sm:text-4xl font-bold text-brand-red dark:text-brand-red-light font-[Outfit] tracking-wider">
+                      <div className="text-3xl sm:text-4xl font-bold text-brand-red dark:text-brand-red-light font-heading tracking-wider">
                         {accountNumber}
                       </div>
                       <button 
@@ -86,8 +80,8 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#161b22] rounded-3xl p-8 border border-gray-100 dark:border-white/5">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white font-[Outfit] mb-2 flex items-center gap-3">
+            <div className="bg-white dark:bg-[#161b22] rounded-3xl p-8 border border-[#D5E8F4]">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white font-heading mb-2 flex items-center gap-3">
                 <CreditCard className="text-brand-red w-6 h-6" /> Online Payment
               </h2>
               <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">
@@ -96,8 +90,9 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
               
               <button disabled className="w-full py-4 px-6 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-gray-500 rounded-xl font-semibold flex items-center justify-between cursor-not-allowed">
                 <span>Pay via Paystack</span>
-                <span className="text-xs uppercase tracking-wider bg-gray-200 dark:bg-white/10 px-2 py-1 rounded">Coming Soon</span>
+                <span className="text-xs uppercase tracking-wider bg-gray-200 dark:bg-white/10 px-2 py-1 rounded">Placeholder</span>
               </button>
+              <p className="mt-3 text-xs text-gray-500">No Paystack key is connected. Bank transfer above is the live method.</p>
             </div>
 
           </div>
@@ -105,8 +100,8 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
           {/* Right Column: Current Needs & Transparency */}
           <div className="lg:col-span-2 space-y-8">
             
-            <div className="bg-[#faf6ef] dark:bg-[#161b22] rounded-3xl p-8 border border-gray-100 dark:border-white/5">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white font-[Outfit] mb-6">Current Da'wah Needs</h3>
+            <div className="bg-[#F3F8FC] dark:bg-[#161b22] rounded-3xl p-8 border border-[#D5E8F4]">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white font-heading mb-6">Current Da'wah Needs</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
                 We are currently seeking support to acquire the following items to significantly aid our Da'wah efforts and improve our services.
               </p>
@@ -120,7 +115,7 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
                     const progress = camp.goal_amount ? Math.min(100, Math.round((camp.raised_amount / camp.goal_amount) * 100)) : 0;
                     
                     return (
-                      <div key={i} className="p-4 bg-white dark:bg-[#0d1117] rounded-xl border border-gray-100 dark:border-white/5">
+                      <div key={i} className="p-4 bg-white dark:bg-[#0d1117] rounded-xl border border-[#D5E8F4]">
                         <div className="flex gap-4">
                           <div className="w-10 h-10 rounded-lg bg-brand-red-subtle dark:bg-brand-red-dark/20 text-brand-red shrink-0 flex items-center justify-center">
                             <Icon className="w-5 h-5" />

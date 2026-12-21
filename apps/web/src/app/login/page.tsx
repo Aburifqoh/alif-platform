@@ -1,18 +1,23 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@alif/database/client";
+import { safeRedirect } from "@/lib/redirect";
 import { Eye, EyeOff, Mail, Lock, LogIn, Globe } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
-export default function LoginPage() {
+function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const supabase = createClient();
+  const nextPath = safeRedirect(searchParams.get("redirect"));
+  const urlError = searchParams.get("error");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,37 +28,28 @@ export default function LoginPage() {
       setError(error.message);
       setLoading(false);
     } else {
-      router.push("/portal");
+      router.push(nextPath);
     }
   };
 
   const handleGoogle = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
+      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}` },
     });
   };
 
   return (
-    <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
+    <div className="bg-[#F3F8FC] px-4 py-12 sm:py-16">
+      <div className="w-full max-w-md mx-auto">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-red-dark flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-xl font-[Outfit]">ا</span>
-            </div>
-            <div className="text-left">
-              <div className="text-base font-bold text-brand-red dark:text-brand-red-light font-[Outfit]">Al-Ibaanah</div>
-              <div className="text-[10px] text-gray-500 tracking-widest uppercase">Islamic Foundation</div>
-            </div>
-          </Link>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Welcome back</h1>
-          <p className="mt-1 text-gray-500 dark:text-gray-400 text-sm">Sign in to your ALIF account</p>
+          <div className="flex justify-center mb-6">
+            <BrandLogo />
+          </div>
+          <h1 className="text-3xl font-heading font-bold text-[#C4471C]">Welcome back</h1>
+          <p className="mt-1 text-[#333333] text-sm">Sign in to the member, hostel, or marketplace portal</p>
         </div>
-
-        {/* Card */}
-        <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/10 p-8 shadow-lg">
+        <div className="bg-white rounded-3xl border border-[#D5E8F4] p-8 shadow-sm">
           {/* Google */}
           <button
             onClick={handleGoogle}
@@ -65,7 +61,7 @@ export default function LoginPage() {
 
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-100 dark:border-white/10" />
+              <div className="w-full border-t border-[#D5E8F4]" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-white dark:bg-[#161b22] px-3 text-gray-400">or continue with email</span>
@@ -122,9 +118,9 @@ export default function LoginPage() {
             </div>
 
             {/* Error */}
-            {error && (
+            {(error || urlError) && (
               <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-800/30 text-red-600 dark:text-red-400 text-sm">
-                {error}
+                {error || urlError}
               </div>
             )}
 
@@ -132,7 +128,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 transition-all font-[Outfit]"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 transition-all font-heading"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -154,5 +150,13 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F3F8FC] dark:bg-[#0d1117]" />}>
+      <LoginForm />
+    </Suspense>
   );
 }

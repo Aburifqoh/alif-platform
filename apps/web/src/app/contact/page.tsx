@@ -1,6 +1,9 @@
 import React from "react";
 import { Mail, Phone, MapPin, Send, MessageSquare, Clock } from "lucide-react";
 import { Metadata } from "next";
+import { ORG, orgAddressText } from "@/lib/org";
+import { PageHero } from "@/components/layout/PageHero";
+import { Placeholder } from "@/components/layout/Placeholder";
 
 export const metadata: Metadata = {
   title: "Contact Us | ALIF",
@@ -9,100 +12,93 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 pb-20">
-      {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-brand-charcoal via-[#24465B] to-brand-blue-dark text-white">
-        <div className="absolute inset-0 opacity-[0.05]">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="contactPattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-                <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="white" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#contactPattern)" />
-          </svg>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-bold font-[Outfit] tracking-tight">Contact Us</h1>
-          <p className="text-white/70 max-w-2xl mx-auto text-base sm:text-lg">
-            Have any questions or inquiries? Reach out to us, and we will get back to you as soon as possible.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#F3F8FC] text-[#252525] pb-20">
+      <PageHero
+        eyebrow="Get in touch"
+        title="Contact Us"
+        description="Questions about programmes, the hostel, or how to support ALIF can be sent to the office in Ilorin."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
         {/* Info Column */}
         <div className="lg:col-span-1 space-y-8">
-          <div className="bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/5 rounded-3xl p-8 shadow-sm space-y-8">
-            <h2 className="text-xl font-bold font-[Outfit] border-b pb-3 border-gray-100 dark:border-white/5">Contact Info</h2>
+          <div className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 shadow-sm space-y-8">
+            <h2 className="text-xl font-bold font-heading border-b pb-3 border-[#D5E8F4]">Contact Info</h2>
             
             <div className="space-y-6">
               <ContactInfoRow 
-                icon={<Phone className="w-5 h-5 text-[#b8860b]" />}
+                icon={<Phone className="w-5 h-5 text-[#C4471C]" />}
                 title="Phone" 
-                detail="+234 (0) 803 123 4567"
+                detail={ORG.phones.join(" · ")}
               />
               <ContactInfoRow 
-                icon={<Mail className="w-5 h-5 text-[#b8860b]" />}
+                icon={<Mail className="w-5 h-5 text-[#C4471C]" />}
                 title="Email" 
-                detail="info@alif.ng"
+                detail={ORG.email}
               />
               <ContactInfoRow 
-                icon={<MapPin className="w-5 h-5 text-[#b8860b]" />}
-                title="Address" 
-                detail="ALIF Centre, Plot 245, Islamic Area, Garki, Abuja, Nigeria"
+                icon={<MapPin className="w-5 h-5 text-[#C4471C]" />}
+                title="Head office"
+                detail={orgAddressText()}
               />
-              <ContactInfoRow 
-                icon={<Clock className="w-5 h-5 text-[#b8860b]" />}
-                title="Office Hours" 
-                detail="Mon - Fri: 8:00 AM - 5:00 PM"
-              />
+              {ORG.publishRegistration ? (
+                <ContactInfoRow
+                  icon={<Clock className="w-5 h-5 text-[#C4471C]" />}
+                  title="Registration"
+                  detail={ORG.registrationNumber}
+                />
+              ) : null}
             </div>
           </div>
         </div>
 
         {/* Form Column */}
         <div className="lg:col-span-2">
-          <div className="bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/5 rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
-            <h2 className="text-2xl font-bold font-[Outfit] border-b pb-3 border-gray-100 dark:border-white/5">Send a Message</h2>
+          <div className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
+            <h2 className="text-2xl font-bold font-heading border-b pb-3 border-[#D5E8F4]">Send a Message</h2>
             
             <form className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none" required />
+                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none" required />
+                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
-                <input type="email" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none" required />
+                <input type="email" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
-                <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none" required />
+                <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
-                <textarea rows={5} className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none resize-none" required></textarea>
+                <textarea rows={5} className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none resize-none" required></textarea>
               </div>
 
               <button 
                 type="submit" 
-                className="flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#b8860b] to-[#d4a017] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all font-[Outfit] text-sm"
+                className="flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#C4471C] to-[#8E2E10] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all font-heading text-sm"
               >
                 Send Message <Send className="w-4 h-4" />
               </button>
             </form>
           </div>
         </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <Placeholder
+          title="Map pin"
+          detail="A map will mark No. 17, Orisunbare Street, Off Egbejila Road, Asa Dam, Ilorin, after coordinates are checked. This box is not a map."
+        />
       </div>
     </div>
   );
@@ -115,7 +111,7 @@ function ContactInfoRow({ icon, title, detail }: { icon: React.ReactNode; title:
         {icon}
       </div>
       <div>
-        <h4 className="font-bold text-sm font-[Outfit] text-gray-900 dark:text-white leading-none mb-1">{title}</h4>
+        <h4 className="font-bold text-sm font-heading text-gray-900 dark:text-white leading-none mb-1">{title}</h4>
         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{detail}</p>
       </div>
     </div>

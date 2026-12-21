@@ -39,7 +39,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   const authorName = (article.profiles as any)?.full_name || "Anonymous Member";
 
   return (
-    <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 pb-20">
+    <div className="min-h-screen bg-[#F3F8FC] dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-8">
         {/* Back Link */}
         <Link
@@ -50,17 +50,17 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
         </Link>
 
         {/* Article Body */}
-        <article className="bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/5 rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
-          <div className="space-y-4 border-b border-gray-100 dark:border-white/5 pb-6">
-            <h1 className="text-3xl sm:text-4xl font-bold font-[Outfit] text-gray-900 dark:text-white leading-tight">
+        <article className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
+          <div className="space-y-4 border-b border-[#D5E8F4] pb-6">
+            <h1 className="text-3xl sm:text-4xl font-bold font-heading text-gray-900 dark:text-white leading-tight">
               {article.title}
             </h1>
             <div className="flex flex-wrap items-center gap-6 text-xs text-gray-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5 font-medium">
-                <User className="w-4 h-4 text-[#b8860b]" /> Written by {authorName}
+                <User className="w-4 h-4 text-[#C4471C]" /> Written by {authorName}
               </span>
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#b8860b]" /> Published on {new Date(article.created_at).toLocaleDateString()}
+                <Calendar className="w-4 h-4 text-[#C4471C]" /> Published on {new Date(article.created_at).toLocaleDateString()}
               </span>
             </div>
           </div>

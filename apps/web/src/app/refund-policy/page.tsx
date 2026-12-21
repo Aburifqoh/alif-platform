@@ -1,104 +1,118 @@
+import Link from "next/link";
 import LegalPage, { Section, Bullets } from "@/components/legal/LegalPage";
 import { ORG } from "@/lib/org";
 
 export const metadata = {
   title: "Payments & Refund Policy | ALIF",
   description:
-    "How Al-Ibaanah Islamic Foundation handles accommodation fee payments, refunds, cancellations and donations.",
+    "How Al-Ibaanah Islamic Foundation handles hostel fee payments, refunds, cancellations and donations.",
 };
 
 export default function RefundPolicyPage() {
   return (
     <LegalPage
       title="Payments & Refund Policy"
-      intro={`This policy explains when accommodation fees are payable to ${ORG.legalName}, what happens if an application or tenancy ends early, and how donations are treated.`}
+      intro={`This page follows Section 15 of the ALIF Hostel Resident Handbook. Read the full Handbook before paying.`}
     >
       <Section heading="When a fee becomes payable">
         <p>
-          A fee is only raised against your account after your application has been approved. You
-          will see it in your portal under Payments, with the amount, the session it covers and a due
-          date.
+          A hostel fee is payable only after ALIF Management has approved the application and given
+          official payment instructions. Completing the form or attending the interview is not
+          approval.
         </p>
         <p className="font-medium text-gray-900 dark:text-white">
-          Do not make any payment until management has approved your application and the fee appears
-          in your portal. Payments made outside this process cannot be reliably traced to your
-          application.
+          Do not make any hostel payment unless management has instructed you to pay.
         </p>
       </Section>
 
       <Section heading="How to pay">
         <p>
-          Payments are made through our payment processor from the Payments page of your portal. Your
-          payment is confirmed automatically once the processor verifies it, and the fee is then
-          marked paid. Keep the reference shown on your receipt.
+          Hostel fees are paid only to the official Foundation account:
+        </p>
+        <Bullets
+          items={[
+            <>Account name: {ORG.bank.accountName}</>,
+            <>Bank: {ORG.bank.name}</>,
+            <>Account number: {ORG.bank.accountNumber}</>,
+          ]}
+        />
+        <p>
+          After payment, send proof of payment on WhatsApp to {ORG.hostelProofWhatsApp} immediately,
+          and obtain an official ALIF receipt. Payment alone does not confirm a room. Accommodation
+          is secured only after approval, full payment, verification and room allocation.
+        </p>
+      </Section>
+
+      <Section heading="No security deposit">
+        <p>
+          ALIF Hostel does not require a separate security deposit. Residents remain responsible for
+          damage or loss they cause beyond normal wear and tear.
+        </p>
+      </Section>
+
+      <Section heading="Payment deadline">
+        <p>
+          Approved applicants must pay within the deadline specified by management. Failure to pay
+          in time may cancel the offer and allow the space to be given to another applicant.
         </p>
       </Section>
 
       <Section heading="Refunds">
-        <p>Our position on refunds depends on when the request is made:</p>
         <Bullets
           items={[
             <>
-              <strong>Approval withdrawn by ALIF.</strong> If we withdraw an approval after you have
-              paid, and the reason is not a breach of hostel rules on your part, the fee is refunded
-              in full.
+              <strong>Leaving before occupancy.</strong> If you have paid and then decide not to
+              take up the accommodation before moving in, a refund is not immediately due. A refund
+              is considered only after the space has been successfully rented to another eligible
+              applicant.
             </>,
             <>
-              <strong>Before the session begins.</strong> If you withdraw before taking possession of
-              a room, the fee is refundable less any administrative costs already incurred.
+              <strong>Leaving after occupancy.</strong> Once you have moved in, voluntary withdrawal
+              does not ordinarily qualify for a refund of the remaining period.
             </>,
             <>
-              <strong>After taking possession.</strong> Once a room has been allocated and occupied,
-              the accommodation fee for that session is generally not refundable, because the space
-              has been held for you and withheld from other applicants.
+              <strong>Cancellation by ALIF.</strong> If ALIF cancels an approved arrangement for
+              reasons that are not your fault, the accommodation fee paid for that arrangement is
+              refunded in full, after verification.
             </>,
             <>
-              <strong>Removal for breach of rules.</strong> Where a tenancy ends because the hostel
-              rules have been breached, the fee is not refunded.
+              <strong>Termination for serious misconduct.</strong> If residency ends because of
+              serious misconduct, a gross breach of Hostel rules, or criminal activity, no refund of
+              the accommodation fee is due.
             </>,
             <>
-              <strong>Duplicate or erroneous payments.</strong> Refunded in full on request.
+              <strong>Payment made in error.</strong> Contact the office. Do not deduct or offset
+              fees against a claimed refund without written approval.
             </>,
           ]}
         />
-        <p className="text-sm">
-          Management may exercise discretion in cases of genuine hardship, illness or bereavement.
-          Such decisions are made case by case.
-        </p>
       </Section>
 
       <Section heading="Requesting a refund">
         <p>
-          Send a written request to{" "}
-          <a href={`mailto:${ORG.email}`} className="text-brand-green font-medium hover:underline">
+          Follow the official refund procedure given by ALIF Management. Write to{" "}
+          <a href={`mailto:${ORG.email}`} className="text-brand-red font-medium hover:underline">
             {ORG.email}
           </a>{" "}
-          including your name, the payment reference and the reason for the request. We aim to
-          respond within 14 working days. Approved refunds are returned to the account used for the
-          original payment.
-        </p>
-      </Section>
-
-      <Section heading="Caution deposits">
-        <p>
-          Where a caution deposit is charged, it is held against damage to the room or its fittings.
-          It is returned after you vacate, once the room has been inspected, less the cost of any
-          damage beyond fair wear and tear.
+          with your name, payment reference and reason. Refunds are processed only after the
+          Handbook conditions have been checked.
         </p>
       </Section>
 
       <Section heading="Donations">
         <p>
-          Donations to {ORG.shortName} are voluntary contributions and are not refundable, as they
-          are applied to our programmes on receipt. If you donated in error or a payment was taken
-          twice, contact us and we will put it right.
+          Donations to {ORG.shortName} are voluntary and are not refundable, because they are applied
+          to programmes on receipt. If you donated in error or a payment was taken twice, contact us.
         </p>
       </Section>
 
-      <Section heading="Fee changes">
+      <Section heading="The Handbook">
         <p>
-          Accommodation fees are reviewed each session and published on the hostel page. A fee
-          already paid for a session is not affected by a later review of that fee.
+          The binding hostel rules, including fees and refunds, are in the{" "}
+          <Link href="/hostel/rules" className="text-brand-red font-medium hover:underline">
+            Resident Handbook
+          </Link>
+          . If this page and the Handbook ever differ, the Handbook is the source.
         </p>
       </Section>
     </LegalPage>

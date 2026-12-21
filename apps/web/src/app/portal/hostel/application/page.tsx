@@ -50,11 +50,11 @@ export default async function ApplicationStatusPage() {
           <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mx-auto mb-4">
             <FileText className="w-8 h-8 text-gray-300 dark:text-gray-600" />
           </div>
-          <h2 className="text-lg font-bold text-gray-900 dark:text-white font-[Outfit] mb-2">No Application Found</h2>
+          <h2 className="text-lg font-bold text-gray-900 dark:text-white font-heading mb-2">No Application Found</h2>
           <p className="text-gray-400 text-sm mb-6">You haven&apos;t submitted a hostel application yet.</p>
           <Link
             href="/portal/hostel/apply"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl text-sm font-[Outfit]"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-semibold rounded-xl text-sm font-heading"
           >
             Apply Now <ChevronRight className="w-4 h-4" />
           </Link>
@@ -81,12 +81,12 @@ export default async function ApplicationStatusPage() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Application Status</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-heading">Application Status</h1>
         <p className="text-gray-400 text-sm mt-1">Session {application.session}</p>
       </div>
 
       {/* Status card */}
-      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 overflow-hidden">
+      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-gray-50 dark:border-white/5 flex items-center justify-between">
           <div>
             <p className="text-sm text-gray-400">Application Reference</p>
@@ -165,7 +165,7 @@ export default async function ApplicationStatusPage() {
             <div className="w-9 h-9 rounded-xl bg-brand-red-subtle dark:bg-brand-red-dark/30 flex items-center justify-center">
               <BedDouble className="w-4 h-4 text-brand-red dark:text-brand-red-light" />
             </div>
-            <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit]">Your Allocated Room</h2>
+            <h2 className="font-bold text-gray-900 dark:text-white font-heading">Your Allocated Room</h2>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
@@ -187,12 +187,12 @@ export default async function ApplicationStatusPage() {
       {isApproved && (
         <div className="bg-gradient-to-br from-brand-red to-brand-red-dark rounded-2xl p-6 flex items-center justify-between gap-4">
           <div>
-            <p className="font-bold text-white font-[Outfit]">Ready to pay?</p>
+            <p className="font-bold text-white font-heading">Ready to pay?</p>
             <p className="text-white/60 text-sm">Secure your accommodation by paying the hostel fee.</p>
           </div>
           <Link
             href="/portal/hostel/payments"
-            className="flex-shrink-0 px-5 py-2.5 bg-[#d4a017] text-white text-sm font-bold rounded-xl hover:bg-[#b8860b] transition-colors font-[Outfit]"
+            className="flex-shrink-0 px-5 py-2.5 bg-[#d4a017] text-white text-sm font-bold rounded-xl hover:bg-[#8E2E10] transition-colors font-heading"
           >
             Pay Now
           </Link>
@@ -200,8 +200,8 @@ export default async function ApplicationStatusPage() {
       )}
 
       {/* Application details */}
-      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8 p-5 sm:p-6">
-        <h2 className="font-bold text-gray-900 dark:text-white font-[Outfit] mb-4">Application Details</h2>
+      <div className="bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4] p-5 sm:p-6">
+        <h2 className="font-bold text-gray-900 dark:text-white font-heading mb-4">Application Details</h2>
         <div className="space-y-2">
           {[
             { label: "Session",    value: application.session },

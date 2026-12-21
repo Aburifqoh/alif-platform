@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           {ORG.legalName} ({ORG.shortName}) is the data controller for information collected through
           this website and its member portal.
         </p>
-        <address className="not-italic text-sm bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/8 rounded-2xl p-4">
+        <address className="not-italic text-sm bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-2xl p-4">
           {ORG_ADDRESS_LINES.map((line) => (
             <span key={line} className="block">
               {line}
@@ -37,12 +37,13 @@ export default function PrivacyPage() {
             </>,
             <>
               <strong>Accommodation applications</strong> — session, room preference, purpose of
-              stay, next-of-kin name, relationship and phone number, and any documents you upload
-              (such as a passport photograph or identification).
+              stay, matric or JAMB number, department, level, addresses, phone number, marital
+              status, tenant status, next-of-kin details, medical conditions or allergies disclosed
+              for emergency preparedness, and any documents you upload.
             </>,
             <>
               <strong>Payment records</strong> — the amount, period and status of hostel fees, and
-              the reference our payment processor returns. We never see or store your card details.
+              proof of bank transfer. Hostel fees are paid to the Foundation Jaiz Bank account.
             </>,
             <>
               <strong>Service requests</strong> — maintenance reports and visitor entries you submit
@@ -92,8 +93,8 @@ export default function PrivacyPage() {
               <strong>Supabase</strong> — hosts our database and authentication.
             </>,
             <>
-              <strong>Paystack</strong> — processes payments. You enter card details directly with
-              them, not with us.
+              <strong>Jaiz Bank</strong> — receives hostel fees and donations by transfer. Card
+              details are not collected on this website.
             </>,
             <>
               <strong>Cloudflare</strong> — serves and protects the website.
@@ -146,7 +147,7 @@ export default function PrivacyPage() {
           Write to{" "}
           <a
             href={`mailto:${ORG.privacyContactEmail}`}
-            className="text-brand-green font-medium hover:underline"
+            className="text-brand-red font-medium hover:underline"
           >
             {ORG.privacyContactEmail}
           </a>{" "}

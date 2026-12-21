@@ -35,25 +35,25 @@ export default async function NoticesPage() {
   );
 
   return (
-    <div className="bg-[#faf6ef] dark:bg-[#0d1117] min-h-screen pb-20 pt-24 lg:pt-32">
+    <div className="bg-[#F3F8FC] dark:bg-[#0d1117] min-h-screen pb-20 pt-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <Link href="/hostel" className="text-sm text-brand-green hover:underline mb-4 inline-block font-medium">
+          <Link href="/hostel" className="text-sm text-brand-red hover:underline mb-4 inline-block font-medium">
             ← Back to Hostel Page
           </Link>
-          <h1 className="text-3xl md:text-4xl font-bold font-[Outfit] text-gray-900 dark:text-white">Hostel Notices</h1>
+          <h1 className="text-3xl md:text-4xl font-bold font-heading text-gray-900 dark:text-white">Hostel Notices</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">Official updates, guidelines, and announcements.</p>
         </div>
 
         {/* Current Notices */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold font-[Outfit] text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            <AlertTriangle className="w-6 h-6 text-brand-green" />
+          <h2 className="text-2xl font-bold font-heading text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+            <AlertTriangle className="w-6 h-6 text-brand-red" />
             Current Notices
           </h2>
           
           {activeNotices.length === 0 ? (
-            <div className="bg-white dark:bg-[#161b22] p-8 rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm text-center">
+            <div className="bg-white dark:bg-[#161b22] p-8 rounded-3xl border border-[#D5E8F4] shadow-sm text-center">
               <p className="text-gray-500 dark:text-gray-400">No current hostel notices at this time.</p>
             </div>
           ) : (
@@ -65,7 +65,7 @@ export default async function NoticesPage() {
                   className={`block p-6 rounded-3xl border transition-all hover:scale-[1.02] ${
                     notice.priority === 'urgent'
                       ? 'bg-red-50 border-red-100 dark:bg-red-950/20 dark:border-red-900/30 shadow-sm shadow-red-100 dark:shadow-none'
-                      : 'bg-white dark:bg-[#161b22] border-gray-100 dark:border-white/5 shadow-sm'
+                      : 'bg-white dark:bg-[#161b22] border-[#D5E8F4] shadow-sm'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-3">
@@ -80,7 +80,7 @@ export default async function NoticesPage() {
                       {new Date(notice.published_at || notice.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  <h3 className={`font-bold font-[Outfit] text-lg mb-2 ${
+                  <h3 className={`font-bold font-heading text-lg mb-2 ${
                     notice.priority === 'urgent' ? 'text-red-900 dark:text-red-200' : 'text-gray-900 dark:text-white'
                   }`}>
                     {notice.title}
@@ -99,11 +99,11 @@ export default async function NoticesPage() {
         {/* Archived Notices */}
         {archivedNotices.length > 0 && (
           <section>
-            <h2 className="text-2xl font-bold font-[Outfit] text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-bold font-heading text-gray-900 dark:text-white mb-6 flex items-center gap-2">
               <Calendar className="w-6 h-6 text-gray-400" />
               Archived Notices
             </h2>
-            <div className="bg-white dark:bg-[#161b22] rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-[#161b22] rounded-3xl border border-[#D5E8F4] shadow-sm overflow-hidden">
               <div className="divide-y divide-gray-100 dark:divide-white/5">
                 {archivedNotices.map((notice) => (
                   <Link

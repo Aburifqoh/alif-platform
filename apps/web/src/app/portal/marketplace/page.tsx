@@ -37,7 +37,7 @@ export default async function MarketplacePage() {
     <div className="p-4 lg:p-8 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-[Outfit]">Marketplace</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-heading">Marketplace</h1>
           <p className="text-sm text-gray-500 mt-1">Support fellow members and discover halal products.</p>
         </div>
         <Link
@@ -49,7 +49,7 @@ export default async function MarketplacePage() {
       </div>
 
       {/* Search and Filters */}
-      <div className="bg-white dark:bg-[#161b22] p-4 rounded-2xl border border-gray-100 dark:border-white/8 mb-8 flex flex-col md:flex-row gap-4">
+      <div className="bg-white dark:bg-[#161b22] p-4 rounded-2xl border border-[#D5E8F4] mb-8 flex flex-col md:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
@@ -74,7 +74,7 @@ export default async function MarketplacePage() {
         {categories?.map((cat) => (
           <button
             key={cat.id}
-            className="px-4 py-1.5 rounded-full bg-white dark:bg-[#161b22] text-gray-600 dark:text-gray-400 text-sm font-medium whitespace-nowrap border border-gray-100 dark:border-white/8 hover:border-orange-200 dark:hover:border-orange-500/20 transition-colors"
+            className="px-4 py-1.5 rounded-full bg-white dark:bg-[#161b22] text-gray-600 dark:text-gray-400 text-sm font-medium whitespace-nowrap border border-[#D5E8F4] hover:border-orange-200 dark:hover:border-orange-500/20 transition-colors"
           >
             {cat.name}
           </button>
@@ -88,7 +88,7 @@ export default async function MarketplacePage() {
             <Link
               href={`/portal/marketplace/${item.id}`}
               key={item.id}
-              className="group bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/8 rounded-2xl overflow-hidden hover:shadow-lg transition-all"
+              className="group bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-2xl overflow-hidden hover:shadow-lg transition-all"
             >
               <div className="aspect-[4/3] bg-gray-100 dark:bg-white/5 relative overflow-hidden">
                 {item.images && item.images.length > 0 ? (
@@ -119,7 +119,7 @@ export default async function MarketplacePage() {
                   ₦{item.price.toLocaleString()}
                 </div>
                 
-                <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/8 flex items-center justify-between text-xs text-gray-500">
+                <div className="mt-4 pt-4 border-t border-[#D5E8F4] flex items-center justify-between text-xs text-gray-500">
                   <div className="flex items-center gap-1.5">
                     <Store className="w-3.5 h-3.5" />
                     <span className="truncate max-w-[100px]">{item.seller?.business_name}</span>
@@ -137,7 +137,7 @@ export default async function MarketplacePage() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 bg-white dark:bg-[#161b22] rounded-2xl border border-gray-100 dark:border-white/8">
+        <div className="text-center py-20 bg-white dark:bg-[#161b22] rounded-2xl border border-[#D5E8F4]">
           <div className="w-16 h-16 bg-orange-50 dark:bg-orange-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
             <Store className="w-8 h-8 text-orange-500" />
           </div>

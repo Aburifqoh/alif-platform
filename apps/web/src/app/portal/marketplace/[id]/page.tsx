@@ -60,7 +60,7 @@ export default async function ListingDetailPage({ params }: { params: { id: stri
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column: Images */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="aspect-[4/3] relative rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 border border-gray-100 dark:border-white/8">
+          <div className="aspect-[4/3] relative rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 border border-[#D5E8F4]">
             {listing.images && listing.images.length > 0 ? (
               <Image
                 src={listing.images[0]}
@@ -88,13 +88,13 @@ export default async function ListingDetailPage({ params }: { params: { id: stri
           )}
 
           {/* Description Section */}
-          <div className="bg-white dark:bg-[#161b22] rounded-2xl p-6 border border-gray-100 dark:border-white/8 mt-6">
+          <div className="bg-white dark:bg-[#161b22] rounded-2xl p-6 border border-[#D5E8F4] mt-6">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Description</h2>
             <div className="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 whitespace-pre-wrap">
               {listing.description}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-gray-100 dark:border-white/8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-[#D5E8F4]">
               <div>
                 <div className="text-xs text-gray-500 mb-1">Condition</div>
                 <div className="text-sm font-medium text-gray-900 dark:text-white capitalize">
@@ -119,7 +119,7 @@ export default async function ListingDetailPage({ params }: { params: { id: stri
 
         {/* Right Column: Info & Action */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#161b22] rounded-2xl p-6 border border-gray-100 dark:border-white/8 sticky top-24">
+          <div className="bg-white dark:bg-[#161b22] rounded-2xl p-6 border border-[#D5E8F4] sticky top-24">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">
               {listing.title}
             </h1>
@@ -131,7 +131,7 @@ export default async function ListingDetailPage({ params }: { params: { id: stri
             </div>
 
             {/* Seller Info Block */}
-            <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 mb-6 border border-gray-100 dark:border-white/5">
+            <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 mb-6 border border-[#D5E8F4]">
               <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">About the Seller</div>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center flex-shrink-0">

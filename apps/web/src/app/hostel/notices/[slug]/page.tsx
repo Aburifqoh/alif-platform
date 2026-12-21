@@ -36,9 +36,9 @@ export default async function NoticeDetailPage({ params }: { params: { slug: str
   const isExpired = notice.expires_at && new Date(notice.expires_at) <= new Date();
 
   return (
-    <div className="bg-[#faf6ef] dark:bg-[#0d1117] min-h-screen pb-20 pt-24 lg:pt-32">
+    <div className="bg-[#F3F8FC] dark:bg-[#0d1117] min-h-screen pb-20 pt-10">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link href="/hostel/notices" className="inline-flex items-center gap-2 text-sm text-brand-green hover:underline mb-8 font-medium">
+        <Link href="/hostel/notices" className="inline-flex items-center gap-2 text-sm text-brand-red hover:underline mb-8 font-medium">
           <ChevronLeft className="w-4 h-4" />
           Back to Notices
         </Link>
@@ -53,8 +53,8 @@ export default async function NoticeDetailPage({ params }: { params: { slug: str
           </div>
         )}
 
-        <article className="bg-white dark:bg-[#161b22] p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm">
-          <header className="mb-8 border-b border-gray-100 dark:border-white/5 pb-8">
+        <article className="bg-white dark:bg-[#161b22] p-8 md:p-10 rounded-3xl border border-[#D5E8F4] shadow-sm">
+          <header className="mb-8 border-b border-[#D5E8F4] pb-8">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className={`text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider ${
                 notice.priority === 'urgent' ? 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' :
@@ -71,7 +71,7 @@ export default async function NoticeDetailPage({ params }: { params: { slug: str
               </span>
             </div>
             
-            <h1 className={`text-3xl md:text-4xl font-bold font-[Outfit] leading-tight ${
+            <h1 className={`text-3xl md:text-4xl font-bold font-heading leading-tight ${
               notice.priority === 'urgent' ? 'text-red-900 dark:text-red-200' : 'text-gray-900 dark:text-white'
             }`}>
               {notice.title}

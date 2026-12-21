@@ -5,18 +5,27 @@ export default async function UsersAdminPage() {
   const supabase = await createClient();
   
   // We will fetch users and their roles here
-  const { data: users, error } = await supabase
+  const { data: users } = await supabase
     .from('profiles')
     .select('*, user_roles(roles(*))')
     .limit(10);
+
+  const { count: memberCount } = await supabase
+    .from('profiles')
+    .select('*', { count: 'exact', head: true });
+
+  const { count: staffCount } = await supabase
+    .from('user_roles')
+    .select('*', { count: 'exact', head: true });
+
+  const { count: auditCount } = await supabase
+    .from('audit_log')
+    .select('*', { count: 'exact', head: true });
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Users & Roles</h1>
-        <button className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-          Invite Admin
-        </button>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -25,21 +34,21 @@ export default async function UsersAdminPage() {
             <p className="text-sm font-medium text-gray-500">Total Users</p>
             <User className="h-5 w-5 text-gray-400" />
           </div>
-          <p className="mt-2 text-3xl font-bold text-gray-900">1,248</p>
+          <p className="mt-2 text-3xl font-bold text-gray-900">{memberCount ?? 0}</p>
         </div>
         <div className="rounded-xl border bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-gray-500">Admins & Staff</p>
             <Shield className="h-5 w-5 text-gray-400" />
           </div>
-          <p className="mt-2 text-3xl font-bold text-gray-900">24</p>
+          <p className="mt-2 text-3xl font-bold text-gray-900">{staffCount ?? 0}</p>
         </div>
         <div className="rounded-xl border bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-gray-500">Recent Activity</p>
+            <p className="text-sm font-medium text-gray-500">Audit entries</p>
             <Activity className="h-5 w-5 text-gray-400" />
           </div>
-          <p className="mt-2 text-3xl font-bold text-gray-900">156</p>
+          <p className="mt-2 text-3xl font-bold text-gray-900">{auditCount ?? 0}</p>
         </div>
       </div>
 

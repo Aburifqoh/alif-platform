@@ -55,18 +55,18 @@ export default function NewArticlePage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] flex items-center justify-center px-4">
-        <div className="w-full max-w-md bg-white dark:bg-[#161b22] rounded-3xl border border-gray-100 dark:border-white/10 p-8 shadow-xl text-center space-y-6">
-          <div className="w-16 h-16 bg-[#b8860b]/10 text-[#b8860b] rounded-full flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#F3F8FC] dark:bg-[#0d1117] flex items-center justify-center px-4">
+        <div className="w-full max-w-md bg-white dark:bg-[#161b22] rounded-3xl border border-[#D5E8F4] p-8 shadow-xl text-center space-y-6">
+          <div className="w-16 h-16 bg-[#C4471C]/10 text-[#C4471C] rounded-full flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold font-[Outfit] text-gray-900 dark:text-white">Article Submitted!</h1>
+          <h1 className="text-2xl font-bold font-heading text-gray-900 dark:text-white">Article Submitted!</h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">
             Your article has been successfully submitted and is pending review and approval by the admins.
           </p>
           <Link
             href="/articles"
-            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#b8860b] text-white font-semibold rounded-xl hover:shadow-lg transition-all font-[Outfit] text-sm"
+            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#C4471C] text-white font-semibold rounded-xl hover:shadow-lg transition-all font-heading text-sm"
           >
             Go to Articles Feed
           </Link>
@@ -76,7 +76,7 @@ export default function NewArticlePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf6ef] dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 pb-20">
+    <div className="min-h-screen bg-[#F3F8FC] dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 pb-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-8">
         <Link
           href="/articles"
@@ -85,9 +85,9 @@ export default function NewArticlePage() {
           <ArrowLeft className="w-4 h-4" /> Cancel &amp; Return
         </Link>
 
-        <div className="bg-white dark:bg-[#161b22] border border-gray-100 dark:border-white/5 rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
-          <div className="border-b border-gray-100 dark:border-white/5 pb-4">
-            <h1 className="text-2xl font-bold font-[Outfit]">Write a New Article</h1>
+        <div className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
+          <div className="border-b border-[#D5E8F4] pb-4">
+            <h1 className="text-2xl font-bold font-heading">Write a New Article</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Share beneficial knowledge. All submissions must be approved by the admin team before appearing in the public feed.
             </p>
@@ -108,7 +108,7 @@ export default function NewArticlePage() {
                 onChange={(e) => setTitle(e.target.value)}
                 required
                 placeholder="e.g. The Importance of Sincerity (Ikhlas) in Worship"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none text-sm"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none text-sm"
               />
             </div>
 
@@ -120,14 +120,14 @@ export default function NewArticlePage() {
                 required
                 rows={12}
                 placeholder="Write your article content here..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#b8860b] focus:border-transparent outline-none resize-none text-sm font-serif leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none resize-none text-sm font-serif leading-relaxed"
               ></textarea>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-[#b8860b] hover:bg-[#b8860b]/90 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all font-[Outfit] text-sm disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-6 py-3 bg-[#C4471C] hover:bg-[#8E2E10]/90 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all font-heading text-sm disabled:opacity-50"
             >
               {loading ? "Submitting..." : "Submit for Approval"} <Send className="w-4 h-4" />
             </button>

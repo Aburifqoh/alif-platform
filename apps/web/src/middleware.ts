@@ -7,6 +7,9 @@ const PROTECTED_ROUTES = ["/portal", "/hostel/portal", "/admin", "/executive"];
 
 // Routes that additionally require one of the listed roles.
 // Longest prefix wins, so /portal/hostel is checked before /portal.
+// Applicants are not residents yet, so these stay open to any signed-in member.
+const ROLE_EXEMPT = ["/portal/hostel/apply", "/portal/hostel/application"];
+
 const ROLE_ROUTES: Record<string, string[]> = {
   "/executive": ["executive", "admin", "super_admin"],
   "/admin": ["admin", "super_admin"],
@@ -63,7 +66,7 @@ export async function middleware(request: NextRequest) {
 
     // Role gate. Only queried for paths that actually declare required roles,
     // so ordinary portal traffic costs no extra round trip.
-    if (user) {
+    if (user && !ROLE_EXEMPT.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
       const required = requiredRolesFor(pathname);
       if (required) {
         const { data: roleRows } = await supabase

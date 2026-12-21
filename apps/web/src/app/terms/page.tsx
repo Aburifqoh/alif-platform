@@ -29,17 +29,23 @@ export default function TermsPage() {
         <Bullets
           items={[
             "Submitting an application does not guarantee accommodation.",
-            "Applications are assessed by ALIF management, and may involve an interview or screening.",
+            "Applications are assessed by ALIF management. Interview and screening are mandatory.",
             "Providing false or misleading information is grounds for rejection, or for ending a tenancy already granted.",
             <>
               Payment is only due after approval. See the{" "}
-              <Link href="/refund-policy" className="text-brand-green font-medium hover:underline">
+              <Link href="/refund-policy" className="text-brand-red font-medium hover:underline">
                 Payments &amp; Refund Policy
               </Link>
               .
             </>,
             "Paying a fee does not by itself confirm a room. Allocation follows verification of payment.",
-            "Residents must comply with the hostel rules and regulations in force.",
+            <>
+              Residents must comply with the{" "}
+              <Link href="/hostel/rules" className="text-brand-red font-medium hover:underline">
+                Hostel Resident Handbook
+              </Link>
+              .
+            </>,
           ]}
         />
       </Section>
@@ -114,7 +120,7 @@ export default function TermsPage() {
         <p>
           We may suspend or close an account that breaches these terms or the hostel rules. Where a
           tenancy is affected, the{" "}
-          <Link href="/refund-policy" className="text-brand-green font-medium hover:underline">
+          <Link href="/refund-policy" className="text-brand-red font-medium hover:underline">
             refund policy
           </Link>{" "}
           governs any money already paid.

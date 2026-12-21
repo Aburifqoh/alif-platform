@@ -80,7 +80,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0f5132" },
+    { media: "(prefers-color-scheme: light)", color: "#C4471C" },
     { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
   ],
 };
@@ -100,7 +100,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@100..900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap"
           rel="stylesheet"
         />
         <script
@@ -113,8 +113,7 @@ export default function RootLayout({
               alternateName: ["ALIF", "Al-Ibaanah"],
               url: BASE_URL,
               description:
-                "Al-Ibaanah Islamic Foundation (ALIF) propagates authentic Islam through education, Da'wah, and community development.",
-              foundingDate: "2010",
+                "Al-Ibaanah Islamic Foundation (ALIF) works in Da'wah, education, humanitarian support and community development from Ilorin, Kwara State.",
               areaServed: "Nigeria",
               contactPoint: {
                 "@type": "ContactPoint",
@@ -127,7 +126,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-gradient-to-br from-white via-[#F3F8FC] to-[#E7F3FA]" suppressHydrationWarning>
         <ThemeProvider>
           <AuthProvider>
             <Navbar />
