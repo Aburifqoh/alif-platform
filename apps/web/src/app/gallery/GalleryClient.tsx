@@ -80,9 +80,9 @@ export default function GalleryClient({ initialMedia }: { initialMedia: MediaIte
   return (
     <div className="min-h-screen bg-[#F3F8FC]">
       <PageHero
-        eyebrow="Media archive"
+        eyebrow="Media"
         title="ALIF Gallery"
-        description="Photos and YouTube playlists from AL IBAANA TV — each playlist is its own category, matching the channel."
+        description="Lectures, khutbahs, and programmes from Al-Ibaanah Islamic Foundation. Browse by playlist, or open a video to watch it here."
       />
 
       <section className="py-12">
@@ -110,7 +110,7 @@ export default function GalleryClient({ initialMedia }: { initialMedia: MediaIte
               <div className="flex items-center gap-2 px-4 py-3 bg-white border-b border-[#D5E8F4]">
                 <ListVideo className="w-4 h-4 text-[#C4471C]" />
                 <p className="text-sm font-semibold text-[#1C1C1C] truncate">{filter}</p>
-                <span className="ml-auto text-xs text-gray-500">Full playlist embed</span>
+                <span className="ml-auto text-xs text-gray-500">Watch the full playlist</span>
               </div>
               <div className="relative aspect-video w-full">
                 <iframe
@@ -197,9 +197,18 @@ export default function GalleryClient({ initialMedia }: { initialMedia: MediaIte
           ) : (
             <div className="text-center py-20 bg-white rounded-3xl border border-[#D5E8F4]">
               <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-bold text-gray-900 font-heading">No media in this category</h3>
+              <h3 className="text-lg font-bold text-gray-900 font-heading">Nothing to show here yet</h3>
               <p className="text-gray-500 mt-2 max-w-md mx-auto text-sm">
-                In Admin → Gallery, click <strong>Sync all AL IBAANA TV playlists</strong> to import every playlist as a category.
+                Try another category, or visit the{" "}
+                <a
+                  href="https://www.youtube.com/@ibaanah.fdn.ilorin"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#C4471C] hover:underline"
+                >
+                  ALIF YouTube channel
+                </a>
+                .
               </p>
             </div>
           )}

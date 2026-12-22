@@ -45,11 +45,13 @@ export default async function HostelPage() {
     .eq("is_active", true)
     .order("sort_order", { ascending: true });
 
-  const fee = settings?.hostel_fee || 0;
+  const fee = Number(settings?.hostel_fee || 0);
   const currency = settings?.currency || "NGN";
-  const formattedFee = new Intl.NumberFormat("en-NG", { style: "currency", currency }).format(fee);
+  const formattedFee = fee > 0
+    ? new Intl.NumberFormat("en-NG", { style: "currency", currency }).format(fee)
+    : "Contact the hostel office";
 
-  const newAppOpen = settings?.application_open;
+  const newAppOpen = settings ? Boolean(settings.application_open) : true;
   const retOpen = settings?.retention_open;
   const procedureSteps = (steps && steps.length > 0 ? steps : HOSTEL_PROCEDURE_STEPS) as {
     id?: string;
@@ -66,7 +68,7 @@ export default async function HostelPage() {
       <PageHero
         eyebrow="Hostel support & welfare"
         title="Sky Villa & Al-Abraar Hostels"
-        description="ALIF hostel accommodation for students. Application, notices, and payments are handled in the hostel portal. Fees shown below come from the current hostel settings."
+        description="Student accommodation at Sky Villa and Al-Abraar. Read the handbook, apply online, and pay only after official approval."
         align="center"
       />
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center -mt-4">
@@ -187,8 +189,10 @@ export default async function HostelPage() {
             <div className="w-12 h-12 bg-brand-red/10 text-brand-red rounded-2xl flex items-center justify-center mb-6">
               <span className="text-xl font-bold font-serif">₦</span>
             </div>
-            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Hostel Fee (Session {settings?.session_name})</h3>
-            <div className="text-3xl font-bold font-heading text-gray-900 dark:text-white">{formattedFee}</div>
+            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">
+              Hostel Fee{settings?.session_name ? ` (Session ${settings.session_name})` : ""}
+            </h3>
+            <div className={`${fee > 0 ? "text-3xl" : "text-xl"} font-bold font-heading text-gray-900 dark:text-white`}>{formattedFee}</div>
           </div>
           
           <div className="bg-white dark:bg-[#161b22] p-8 rounded-3xl border border-[#D5E8F4] shadow-sm">

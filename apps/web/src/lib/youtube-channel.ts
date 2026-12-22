@@ -3,8 +3,9 @@
 const YOUTUBE_API_KEY =
   process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY || "";
 
+/** Official ALIF channel: https://www.youtube.com/@ibaanah.fdn.ilorin */
 export const DEFAULT_YOUTUBE_CHANNEL_ID =
-  process.env.YOUTUBE_CHANNEL_ID || "UC5Fm94Un5KMlpLsW0HrfDxQ";
+  process.env.YOUTUBE_CHANNEL_ID || "UCuxLe6pBQ32z8FiA4SKHgmA";
 
 export type ChannelPlaylist = {
   id: string;

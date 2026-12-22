@@ -1,9 +1,9 @@
 import React from "react";
-import { Mail, Phone, MapPin, Send, MessageSquare, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Metadata } from "next";
 import { ORG, orgAddressText } from "@/lib/org";
 import { PageHero } from "@/components/layout/PageHero";
-import { Placeholder } from "@/components/layout/Placeholder";
+import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | ALIF",
@@ -56,49 +56,20 @@ export default function ContactPage() {
         <div className="lg:col-span-2">
           <div className="bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold font-heading border-b pb-3 border-[#D5E8F4]">Send a Message</h2>
-            
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
-                <input type="email" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
-                <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none" required />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
-                <textarea rows={5} className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10 bg-transparent focus:ring-2 focus:ring-[#C4471C] focus:border-transparent outline-none resize-none" required></textarea>
-              </div>
-
-              <button 
-                type="submit" 
-                className="flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#C4471C] to-[#8E2E10] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all font-heading text-sm"
-              >
-                Send Message <Send className="w-4 h-4" />
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <Placeholder
-          title="Map pin"
-          detail="A map will mark No. 17, Orisunbare Street, Off Egbejila Road, Asa Dam, Ilorin, after coordinates are checked. This box is not a map."
-        />
+        <div className="rounded-2xl overflow-hidden border border-[#D5E8F4] bg-white">
+          <iframe
+            title="ALIF location on the map"
+            src="https://www.google.com/maps?q=No.+17,+Orisunbare+Street,+Off+Egbejila+Road,+Asa+Dam,+Ilorin&output=embed"
+            className="w-full h-[320px] border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
       <PageHero
         eyebrow="Support ALIF"
         title="Donate"
-        description={`${FLYER.join} Bank transfers are recorded by the office. This page does not show a running total.`}
+        description={`${FLYER.join} Give by transfer to the foundation Jaiz Bank account below.`}
       />
 
       {/* Main Content */}
@@ -85,14 +85,12 @@ export default function DonateClient({ initialCampaigns }: { initialCampaigns: a
                 <CreditCard className="text-brand-red w-6 h-6" /> Online Payment
               </h2>
               <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">
-                Make a secure online donation using your debit card or bank app (Coming Soon).
+                Card payments are not available yet. Please use the Jaiz Bank transfer details above.
               </p>
               
-              <button disabled className="w-full py-4 px-6 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-gray-500 rounded-xl font-semibold flex items-center justify-between cursor-not-allowed">
-                <span>Pay via Paystack</span>
-                <span className="text-xs uppercase tracking-wider bg-gray-200 dark:bg-white/10 px-2 py-1 rounded">Placeholder</span>
+              <button disabled className="w-full py-4 px-6 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-gray-500 rounded-xl font-semibold cursor-not-allowed">
+                Card payment coming soon
               </button>
-              <p className="mt-3 text-xs text-gray-500">No Paystack key is connected. Bank transfer above is the live method.</p>
             </div>
 
           </div>

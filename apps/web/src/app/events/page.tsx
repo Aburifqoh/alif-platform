@@ -38,7 +38,7 @@ export default async function EventsPage() {
       <PageHero
         eyebrow="Calendar"
         title="News & Events"
-        description="Published lectures, seminars, outreaches, and community gatherings of Al-Ibaanah Islamic Foundation."
+        description="Lectures, seminars, outreaches, and community gatherings of Al-Ibaanah Islamic Foundation."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-16">
@@ -55,7 +55,7 @@ export default async function EventsPage() {
             <div className="text-center py-12 bg-white dark:bg-[#161b22] border border-[#D5E8F4] rounded-3xl p-8 shadow-sm">
               <Clock className="w-12 h-12 text-gray-400 mx-auto mb-3" />
               <p className="text-gray-500 dark:text-gray-400 font-medium">No upcoming events scheduled at the moment.</p>
-              <p className="text-xs text-gray-400 mt-1">Please check back later or subscribe to our newsletter.</p>
+              <p className="text-xs text-gray-400 mt-1">Please check back later or contact the ALIF office.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -130,7 +130,7 @@ function EventCard({ event, isUpcoming }: { event: any; isUpcoming: boolean }) {
             {event.title}
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-3">
-            {event.description || "No description provided."}
+            {event.description || "Details will be shared by the foundation office."}
           </p>
         </div>
 

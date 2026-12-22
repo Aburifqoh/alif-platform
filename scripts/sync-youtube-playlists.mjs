@@ -1,5 +1,5 @@
 /**
- * Sync all AL IBAANA TV playlists into media_items, categorized by playlist title.
+ * Sync all @ibaanah.fdn.ilorin playlists into media_items, categorized by playlist title.
  * Uses fetch only (no local package deps).
  * Usage: node scripts/sync-youtube-playlists.mjs
  */
@@ -21,7 +21,7 @@ const env = Object.fromEntries(
 );
 
 const KEY = env.YOUTUBE_API_KEY || env.NEXT_PUBLIC_YOUTUBE_API_KEY;
-const CHANNEL = env.YOUTUBE_CHANNEL_ID || "UC5Fm94Un5KMlpLsW0HrfDxQ";
+const CHANNEL = env.YOUTUBE_CHANNEL_ID || "UCuxLe6pBQ32z8FiA4SKHgmA";
 const SUPABASE_URL = env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
 const SERVICE = env.SUPABASE_SERVICE_ROLE_KEY;
 

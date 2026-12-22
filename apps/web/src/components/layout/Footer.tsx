@@ -53,26 +53,14 @@ export function Footer() {
             ))}
           </div>
           <div className="mt-5">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-white/80">Social — placeholder</p>
-            <div className="mt-2 flex gap-2">
-              {["Facebook", "Instagram", "YouTube", "X"].map((name) => (
-                <span
-                  key={name}
-                  title={`${name} — placeholder. No profile URL is confirmed.`}
-                  className="inline-flex h-8 items-center rounded-full border border-white/40 px-2.5 text-[11px] text-white/80"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="mt-5 space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-white/80">Newsletter — placeholder</p>
-            <input
-              disabled
-              placeholder="Email not collected yet"
-              className="w-full rounded-full border border-white/30 bg-white/10 px-3 py-2 text-sm placeholder:text-white/60"
-            />
+            <a
+              href="https://www.youtube.com/@ibaanah.fdn.ilorin"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 items-center rounded-full border border-white/40 px-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              YouTube
+            </a>
           </div>
         </div>
       </div>

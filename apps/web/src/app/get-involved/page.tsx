@@ -43,10 +43,10 @@ export default function GetInvolvedPage() {
     });
     setLoading(false);
     if (error) {
-      setStatus(`This form is not stored yet. Email ${ORG.email} and include "${kind}" in the subject.`);
+      setStatus(`The form could not be sent just now. Please email ${ORG.email}.`);
       return;
     }
-    setStatus("Enquiry received. A membership or volunteer enquiry is not an admission.");
+    setStatus("Thank you. The office has received your enquiry and will reply.");
     setName("");
     setEmail("");
     setPhone("");
@@ -59,7 +59,7 @@ export default function GetInvolvedPage() {
       <PageHero
         eyebrow="Join ALIF"
         title="Get involved"
-        description={`${FLYER.join} Sending this form does not make you a member, a student, or an official partner.`}
+        description={`${FLYER.join} Tell us how you would like to take part, and the office will reply.`}
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-2 gap-8 items-start">
         <FlyerCard />

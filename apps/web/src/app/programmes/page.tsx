@@ -4,7 +4,6 @@ import { Mic, BookOpen, Calendar, Globe, Stethoscope, HandHeart, Users, Award, B
 import { FLYER } from "@/lib/flyer";
 import { PageHero } from "@/components/layout/PageHero";
 import { FlyerCard } from "@/components/brand/FlyerCard";
-import { Placeholder } from "@/components/layout/Placeholder";
 import { createClient } from "@alif/database/server";
 
 export const metadata: Metadata = {
@@ -95,19 +94,6 @@ export default async function ProgrammesPage() {
             )}
           </div>
           
-        </div>
-      </section>
-
-      <section className="pb-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-4">
-          <Placeholder
-            title="Programme editor"
-            detail="Editors will create and update programme pages here. No editor is connected, and this box does not publish anything."
-          />
-          <Placeholder
-            title="Approval workflow"
-            detail="A draft, review, and publish sequence will sit here once the office defines who approves. Nothing is waiting in a queue."
-          />
         </div>
       </section>
 

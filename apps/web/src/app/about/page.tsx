@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const values = [
     { icon: BookOpen, title: "Authentic Knowledge", desc: "We base all our work on the Qur'an, authentic Sunnah, and understanding of the Salaf." },
-    { icon: Users, title: "Community", desc: "Education, welfare, and organised community activities, published only where ALIF has confirmed them." },
+    { icon: Users, title: "Community", desc: "Education, welfare, and organised community activities for the people ALIF serves." },
     { icon: Globe, title: "Continuous Da'wah", desc: "Spreading the message of Islam through lectures, media, outreach, and community projects." },
     { icon: Heart, title: "Welfare & Compassion", desc: "Supporting those in need through emergency aid, scholarships, medical assistance, and more." },
     { icon: Award, title: "Excellence", desc: "Maintaining high standards in every area — from education quality to organizational management." },
-    { icon: CheckCircle, title: "Accountability", desc: "Transparent governance with proper audit trails, public reporting, and member accountability." },
+    { icon: CheckCircle, title: "Accountability", desc: "Responsible governance, careful stewardship of donations, and accountability to members and the community." },
   ];
 
   const objectives = [
@@ -74,8 +74,7 @@ export default function AboutPage() {
               </p>
               <p>{FLYER.generation}</p>
               <p>
-                A founding date, beneficiary totals, and a full institutional history are not published here until management
-                confirms them from the Foundation&apos;s records.
+                From Ilorin, ALIF serves students, families, and the wider community through da&apos;wah, education, hostel support, and welfare work.
               </p>
             </div>
 
@@ -101,7 +100,7 @@ export default function AboutPage() {
             <span className="text-brand-red dark:text-brand-red-light text-sm font-semibold uppercase tracking-widest">Our Focus</span>
             <h2 className="mt-3 text-3xl font-bold text-gray-900 dark:text-white font-heading">Aims & Objectives</h2>
             <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              These themes come from earlier ALIF discussions. They are not a quotation of the Bye-Law. Management still needs to approve the formal wording of the five objectives.
+              The Foundation works to teach Islam correctly, support those in need, and strengthen families and communities.
             </p>
           </div>
           
@@ -126,7 +125,7 @@ export default function AboutPage() {
             <span className="text-brand-red dark:text-brand-red-light text-sm font-semibold uppercase tracking-widest">What We Do</span>
             <h2 className="mt-3 text-3xl font-bold text-gray-900 dark:text-white font-heading">Foundation Activities</h2>
             <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Da&apos;wah and enlightenment, Ramadan programmes, and rural da&apos;wah were identified as established areas. The other items below are proposed or developing and should not be read as a confirmed annual programme.
+              Lectures, educational programmes, welfare, and community outreach organised by the Foundation.
             </p>
           </div>
 
@@ -185,7 +184,7 @@ export default function AboutPage() {
                 Provides legal oversight, strategic direction, and approval of major organizational decisions.
               </p>
               <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                <li>Individual trustees are not listed until the Bye-Law record is confirmed.</li>
+                <li>The Board provides legal oversight and institutional continuity.</li>
               </ul>
             </div>
 
@@ -209,7 +208,7 @@ export default function AboutPage() {
               </p>
               <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
                 <li>Patron: Sheikh Abdulqaffar Oniwiridi.</li>
-                <li>Other advisory names are withheld until management confirms them.</li>
+                <li>Senior scholars and elders advise the Foundation on Shari&apos;ah matters.</li>
               </ul>
             </div>
           </div>

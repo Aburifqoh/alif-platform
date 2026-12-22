@@ -9,7 +9,6 @@ import {
 import { createClient } from "@alif/database/server";
 import { ORG } from "@/lib/org";
 import { FLYER } from "@/lib/flyer";
-import { INSTITUTIONAL_CALENDAR } from "@/lib/calendar";
 import { MosqueIllustration } from "@/components/home/MosqueIllustration";
 
 export const dynamic = "force-dynamic";
@@ -83,7 +82,7 @@ const QUICK_LINKS = [
   },
   {
     title: "Get involved",
-    desc: "Volunteer, partner, or send a membership enquiry — not an admission by itself.",
+    desc: "Volunteer, partner, or send a membership enquiry to the ALIF office.",
     href: "/get-involved",
     icon: Handshake,
     cta: "Send enquiry",
@@ -141,15 +140,9 @@ export default async function HomePage() {
           : "",
         day: event.start_datetime ? new Date(event.start_datetime).getDate().toString() : "",
         title: event.title as string,
-        detail: (event.location as string) || "Published event",
+        detail: (event.location as string) || "ALIF programme",
       }))
-    : INSTITUTIONAL_CALENDAR.slice(0, 3).map((item) => ({
-        key: item.activity,
-        month: item.monthLabel,
-        day: item.dateLabel,
-        title: item.activity,
-        detail: `${item.schedule} · pending confirmation`,
-      }));
+    : [];
 
   return (
     <div className="bg-transparent text-[#1C1C1C]">
@@ -290,23 +283,33 @@ export default async function HomePage() {
               View all →
             </Link>
           </div>
-          <ul className="space-y-3">
-            {eventItems.map((item) => (
-              <li
-                key={item.key}
-                className="flex gap-3 rounded-2xl border border-[#EAF2F8] bg-[#F8FBFD] p-3"
-              >
-                <div className="w-14 shrink-0 rounded-xl bg-white border border-[#D5E8F4] text-center py-2">
-                  <div className="text-[10px] font-bold tracking-wider text-[#C4471C]">{item.month || "—"}</div>
-                  <div className="text-[15px] font-heading font-bold text-[#1C1C1C] leading-tight">{item.day}</div>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#252525] leading-snug">{item.title}</p>
-                  <p className="text-xs text-[#555] mt-1">{item.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {eventItems.length > 0 ? (
+            <ul className="space-y-3">
+              {eventItems.map((item) => (
+                <li
+                  key={item.key}
+                  className="flex gap-3 rounded-2xl border border-[#EAF2F8] bg-[#F8FBFD] p-3"
+                >
+                  <div className="w-14 shrink-0 rounded-xl bg-white border border-[#D5E8F4] text-center py-2">
+                    <div className="text-[10px] font-bold tracking-wider text-[#C4471C]">{item.month || "—"}</div>
+                    <div className="text-[15px] font-heading font-bold text-[#1C1C1C] leading-tight">{item.day}</div>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#252525] leading-snug">{item.title}</p>
+                    <p className="text-xs text-[#555] mt-1">{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-[#555] leading-relaxed">
+              Programme dates are announced on the events page.{" "}
+              <Link href="/calendar" className="font-semibold text-[#C4471C] hover:underline">
+                View the calendar
+              </Link>
+              .
+            </p>
+          )}
         </aside>
       </section>
 
@@ -347,7 +350,7 @@ export default async function HomePage() {
                 Programmes &amp; activities
               </h2>
               <p className="mt-2 text-sm text-[#555] max-w-xl">
-                Core work already represented on this website — education, outreach, hostel, and welfare.
+                Da&apos;wah, Islamic education, hostel support, and welfare services of the foundation.
               </p>
             </div>
             <Link href="/programmes" className="btn-secondary">
@@ -402,7 +405,7 @@ export default async function HomePage() {
                 </li>
                 <li className="flex gap-2 items-start">
                   <BookMarked className="w-4 h-4 text-[#2F6F96] mt-0.5 shrink-0" />
-                  Resident Handbook at /hostel/rules
+                  Resident handbook on the hostel rules page
                 </li>
                 <li className="flex gap-2 items-start">
                   <Phone className="w-4 h-4 text-[#9C740D] mt-0.5 shrink-0" />
@@ -486,7 +489,7 @@ export default async function HomePage() {
         <div className="rounded-[28px] bg-white border border-[#D5E8F4] p-6 sm:p-8 shadow-sm">
           <p className="text-[12px] tracking-[0.16em] uppercase text-[#C4471C] font-semibold">Presence</p>
           <h2 className="mt-2 text-[22px] font-heading font-bold text-[#1C1C1C]">Where ALIF serves</h2>
-          <p className="text-xs text-[#555] mt-1">Published facts only — no estimated impact totals.</p>
+          <p className="text-xs text-[#555] mt-1">Hostel, education, and the Ilorin office.</p>
           <ul className="mt-6 space-y-4">
             <li className="flex gap-3 items-start">
               <span className="w-10 h-10 rounded-xl bg-[#FFF6F1] flex items-center justify-center shrink-0">
@@ -503,7 +506,7 @@ export default async function HomePage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-[#1C1C1C]">Da&apos;wah &amp; education</p>
-                <p className="text-xs text-[#555]">Programmes published on this site</p>
+                <p className="text-xs text-[#555]">Lectures, madrasah, and public outreach</p>
               </div>
             </li>
             <li className="flex gap-3 items-start">
@@ -557,7 +560,7 @@ export default async function HomePage() {
                 <span className="absolute bottom-3 left-3 text-[11px] font-semibold uppercase tracking-wider text-white/90">Hostel</span>
               </div>
               <p className="font-semibold text-sm">Sky Villa &amp; Al-Abraar hostel information</p>
-              <p className="text-xs text-[#555] mt-1">Fees and notices appear on the hostel page when published.</p>
+              <p className="text-xs text-[#555] mt-1">Application, fees, and notices are on the hostel page.</p>
             </Link>
           )}
         </div>

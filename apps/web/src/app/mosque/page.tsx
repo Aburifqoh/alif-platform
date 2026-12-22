@@ -4,7 +4,7 @@ import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "Masjid activities | ALIF",
-  description: "How Al-Ibaanah Islamic Foundation describes its masjid-related activities.",
+  description: "Lectures, Jumu'ah gatherings, and community programmes connected with Al-Ibaanah Islamic Foundation.",
 };
 
 export default function MosquePage() {
@@ -13,15 +13,20 @@ export default function MosquePage() {
       <PageHero
         eyebrow="Community"
         title="Masjid activities"
-        description="ALIF has discussed a weekly Jumu'ah at Lambo. That is a community activity. This page does not claim that ALIF owns or operates a masjid, and it does not publish prayer times, imams, or an unconfirmed street address."
+        description="ALIF takes part in lectures, Qur'an programmes, and community gatherings. Dates and venues are announced with each programme."
       />
-      <div className="max-w-3xl mx-auto px-4 py-12 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+      <div className="max-w-3xl mx-auto px-4 py-12 space-y-4 text-sm leading-relaxed text-gray-600">
         <p>
-          Lectures, Qur&apos;an programmes, and special gatherings will be listed on the events calendar once an editor publishes them.
+          Weekly Jumu&apos;ah, public lectures, and special sittings are listed on the events calendar when a date is confirmed.
+          For a current programme, contact the foundation office.
         </p>
         <p>
-          <Link href="/calendar" className="text-brand-red dark:text-brand-red-light hover:underline">
-            View the proposed calendar
+          <Link href="/events" className="font-semibold text-[#C4471C] hover:underline">
+            View events
+          </Link>
+          {" · "}
+          <Link href="/contact" className="font-semibold text-[#C4471C] hover:underline">
+            Contact ALIF
           </Link>
         </p>
       </div>

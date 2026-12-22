@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Media Gallery | ALIF",
   description:
-    "Photos and YouTube playlists from AL IBAANA TV — categorized exactly as on the channel.",
+    "Lectures, khutbahs, and programmes from Al-Ibaanah Islamic Foundation.",
 };
 
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export default async function GalleryPage() {
     (item) => item.file_type === "video" || item.file_type === "playlist",
   );
 
-  // Live fallback from AL IBAANA TV when DB has no YouTube media yet
+  // Live fallback from @ibaanah.fdn.ilorin when DB has no YouTube media yet
   if (!hasStoredVideos) {
     const playlists = await listChannelPlaylists();
     const videoBatches = await Promise.all(
@@ -49,7 +49,7 @@ export default async function GalleryPage() {
       liveItems.push({
         id: `hub-${playlist.id}`,
         title: playlist.title,
-        description: `YouTube playlist · ${playlist.itemCount} videos`,
+        description: "Watch the full playlist",
         file_url: `https://www.youtube-nocookie.com/embed/videoseries?list=${playlist.id}`,
         file_type: "playlist",
         category: playlist.title,

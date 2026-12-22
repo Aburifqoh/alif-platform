@@ -55,7 +55,7 @@ export default function GalleryClient() {
   const handleSyncAllPlaylists = () => {
     if (
       !confirm(
-        "Import every playlist from AL IBAANA TV into the gallery?\n\nEach playlist becomes its own gallery category. Large playlists (1000+) may take several minutes.",
+        "Import every playlist from @ibaanah.fdn.ilorin (ALIF) into the gallery?\n\nEach playlist becomes its own gallery category.",
       )
     ) {
       return;
@@ -167,11 +167,12 @@ export default function GalleryClient() {
               className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C4471C] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#8E2E10] disabled:opacity-50 min-h-11 touch-manipulation"
             >
               {isSyncingChannel ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              {isSyncingChannel ? "Syncing all playlists…" : "Sync all AL IBAANA TV playlists"}
+              {isSyncingChannel ? "Syncing all playlists…" : "Sync all @ibaanah.fdn.ilorin playlists"}
             </button>
           </div>
           <p className="mt-3 text-xs text-gray-500 leading-relaxed">
-            Uses the shared ALIF / Al-Waheed YouTube Data API key (channel <strong>AL IBAANA TV</strong>).
+            Uses the shared ALIF / Al-Waheed YouTube Data API key for{" "}
+            <strong>@ibaanah.fdn.ilorin</strong> (Al-Ibaanah Islamic Foundation).
             Sync imports every playlist and sets the gallery category to the playlist name.
             Public and <strong>Unlisted</strong> videos embed here; Unlisted links still work on youtube.com if shared.
           </p>

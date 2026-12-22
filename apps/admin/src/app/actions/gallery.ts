@@ -156,7 +156,7 @@ export async function importYouTubePlaylist(formData: FormData) {
 }
 
 /**
- * Import every playlist on the AL Ibaanah / Al-Waheed YouTube channel,
+ * Import every playlist on @ibaanah.fdn.ilorin (ALIF),
  * using each playlist title as the gallery category.
  */
 export async function importAllChannelPlaylists() {
@@ -202,7 +202,7 @@ export async function importAllChannelPlaylists() {
       count: imported,
       skipped,
       playlists: categories.length,
-      message: `Synced ${categories.length} playlist(s) from AL IBAANA TV → ${imported} new video(s), ${skipped} already present.${
+      message: `Synced ${categories.length} playlist(s) from @ibaanah.fdn.ilorin → ${imported} new video(s), ${skipped} already present.${
         errors.length ? ` Issues: ${errors.slice(0, 3).join("; ")}` : ""
       }`,
       error: errors.length ? errors.join("; ") : undefined,
